@@ -5,18 +5,28 @@ on:
       - research/sdk-offline-verification-20261128
     paths:
       - '.github/workflows/agi-sdk-offline-verification.yml'
-permissions:
-  contents: read
+permissions: {}
 jobs:
   verify:
     if: github.run_attempt == 1 && github.event_name == 'push' && github.repository == 'rafa8525/consensus-project' && github.ref == 'refs/heads/research/sdk-offline-verification-20261128'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          fetch-depth: 1
+      - name: Fetch only immutable gateway source (no Git checkout or submodules)
+        run: |
+          set -euo pipefail
+          dest="$GITHUB_WORKSPACE/research/agi_gateway_acceptance_20261129"
+          mkdir -p "$dest"
+          cd "$dest"
+          base="https://raw.githubusercontent.com/rafa8525/consensus-project/d5bd9ae25225d7dce17a74d0b4d14269d347f23b/research/agi_gateway_acceptance_20261129"
+          curl --fail --silent --show-error --proto '=https' --max-time 30 "$base/SHA256SUMS" -o SHA256SUMS
+          echo 'f66b7b2fd885f0c3fe2065728fe0450d9796b00c73c53fc8650f2bb97e55b042  SHA256SUMS' | sha256sum --check
+          test "$(wc -l < SHA256SUMS)" -eq 29
+          while read -r digest filename; do
+            [[ "$digest" =~ ^[a-f0-9]{64}$ && "$filename" =~ ^[A-Za-z0-9_]+\.(py|md)$ ]]
+            curl --fail --silent --show-error --proto '=https' --max-time 30 "$base/$filename" -o "$filename"
+          done < SHA256SUMS
+          sha256sum --check SHA256SUMS
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
         with:
           python-version: '3.13'
