@@ -1,4 +1,4 @@
-name: AGI parallel execution evaluation one-time acceptance
+name: AGI inter-agent communication evaluation one-time acceptance
 on:
   push:
     branches:
@@ -12,17 +12,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Fetch only immutable parallel execution evaluation source
+      - name: Fetch only immutable inter-agent communication evaluation source
         run: |
           set -euo pipefail
           [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
-          dest="$GITHUB_WORKSPACE/research/agi_parallel_acceptance_20261129"
+          dest="$GITHUB_WORKSPACE/research/agi_collaboration_acceptance_20261129"
           mkdir -p "$dest"
           cd "$dest"
-          base="https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_parallel_acceptance_20261129"
+          base="https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collaboration_acceptance_20261129"
           curl --fail --silent --show-error --proto '=https' --max-time 30 "$base/SHA256SUMS" -o SHA256SUMS
-          echo '23fc896aa348fd1dcba4823b465e96e4b9e812c26b02950e1e0cbac03c33c2af  SHA256SUMS' | sha256sum --check
-          test "$(wc -l < SHA256SUMS)" -eq 62
+          echo 'c36a2698aa84e0ba383b0a80a2011d6c9b175173b75ce99533992f8f178fee41  SHA256SUMS' | sha256sum --check
+          test "$(wc -l < SHA256SUMS)" -eq 67
           while read -r digest filename; do
             [[ "$digest" =~ ^[a-f0-9]{64}$ && "$filename" =~ ^[A-Za-z0-9_]+(\.(py|md))?$ ]]
             curl --fail --silent --show-error --proto '=https' --max-time 30 "$base/$filename" -o "$filename"
@@ -37,9 +37,9 @@ jobs:
           python -m venv "$RUNNER_TEMP/agi-venv"
           "$RUNNER_TEMP/agi-venv/bin/python" -Im pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --no-cache-dir --no-input --retries 0 openai-agents==0.26.0
           "$RUNNER_TEMP/agi-venv/bin/python" -Im pip check
-      - name: Verify 132 regressions and all SDK gateways without network
+      - name: Verify 138 regressions and all SDK gateways without network
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/synthetic-home"
           cd "$RUNNER_TEMP"
-          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/synthetic-home" PATH="$RUNNER_TEMP/agi-venv/bin:/usr/bin:/bin" OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/agi-venv/bin/python" -I "$GITHUB_WORKSPACE/research/agi_parallel_acceptance_20261129/parallel_acceptance.py"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/synthetic-home" PATH="$RUNNER_TEMP/agi-venv/bin:/usr/bin:/bin" OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/agi-venv/bin/python" -I "$GITHUB_WORKSPACE/research/agi_collaboration_acceptance_20261129/collaboration_acceptance.py"
