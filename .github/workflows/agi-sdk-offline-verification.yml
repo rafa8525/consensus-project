@@ -1,4 +1,4 @@
-name: AGI crash-recovery improvement cycle one-time acceptance
+name: AGI reliability-preserving read optimization one-time acceptance
 on:
   push:
     branches:
@@ -12,17 +12,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Fetch only immutable crash-recovery improvement cycle source
+      - name: Fetch only immutable reliability-preserving read optimization source
         run: |
           set -euo pipefail
           [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
-          dest="$GITHUB_WORKSPACE/research/agi_cycle_acceptance_20261129"
+          dest="$GITHUB_WORKSPACE/research/agi_readopt_acceptance_20261129"
           mkdir -p "$dest"
           cd "$dest"
-          base="https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_cycle_acceptance_20261129"
+          base="https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_readopt_acceptance_20261129"
           curl --fail --silent --show-error --proto '=https' --max-time 30 "$base/SHA256SUMS" -o SHA256SUMS
-          echo '1dcc53f70d334a31f32596bd37b8ea67d3f69402053de62608ba1e452b22e731  SHA256SUMS' | sha256sum --check
-          test "$(wc -l < SHA256SUMS)" -eq 52
+          echo '13bd9573e50f9d1045fae7754b7f7f02d572088741b77e52bfe9c77ec4b10687  SHA256SUMS' | sha256sum --check
+          test "$(wc -l < SHA256SUMS)" -eq 57
           while read -r digest filename; do
             [[ "$digest" =~ ^[a-f0-9]{64}$ && "$filename" =~ ^[A-Za-z0-9_]+(\.(py|md))?$ ]]
             curl --fail --silent --show-error --proto '=https' --max-time 30 "$base/$filename" -o "$filename"
@@ -37,9 +37,9 @@ jobs:
           python -m venv "$RUNNER_TEMP/agi-venv"
           "$RUNNER_TEMP/agi-venv/bin/python" -Im pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --no-cache-dir --no-input --retries 0 openai-agents==0.26.0
           "$RUNNER_TEMP/agi-venv/bin/python" -Im pip check
-      - name: Verify 122 regressions and all SDK gateways without network
+      - name: Verify 127 regressions and all SDK gateways without network
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/synthetic-home"
           cd "$RUNNER_TEMP"
-          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/synthetic-home" PATH="$RUNNER_TEMP/agi-venv/bin:/usr/bin:/bin" OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/agi-venv/bin/python" -I "$GITHUB_WORKSPACE/research/agi_cycle_acceptance_20261129/cycle_acceptance.py"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/synthetic-home" PATH="$RUNNER_TEMP/agi-venv/bin:/usr/bin:/bin" OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/agi-venv/bin/python" -I "$GITHUB_WORKSPACE/research/agi_readopt_acceptance_20261129/read_acceptance.py"
