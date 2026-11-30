@@ -1,4 +1,4 @@
-name: AGI 55 role research collaboration 1
+name: AGI 55 role batched collaboration 2
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ jobs:
   evaluate:
     if: github.run_attempt == 1 && github.event_name == 'push' && github.repository == 'rafa8525/consensus-project' && github.ref == 'refs/heads/research/sdk-offline-verification-20261128'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
         with:
@@ -33,10 +33,10 @@ jobs:
             curl -fLsS --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 1100000000 "$base/$f" -o "$f"
           done
           echo 'fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe  model.safetensors' | sha256sum -c
-          curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/collective1.py" -o "$RUNNER_TEMP/evaluate.py"
+          curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/collective2.py" -o "$RUNNER_TEMP/evaluate.py"
           curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/80d0cf0a72196863d50234466d9a5aac7a81853f/research/agi_iteration001/agents_registry.json" -o "$RUNNER_TEMP/registry.json"
           curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/2a3ead13404b753e3472209644853fd6e598020d/research/agi_healing_acceptance_20261129/adapter.py" -o "$RUNNER_TEMP/adapter.py"
-      - name: Run bounded 55-role model collaboration in network isolation
+      - name: Run batched 55-role model collaboration in network isolation
         run: |
           set -euo pipefail
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/evaluate.py" "$RUNNER_TEMP/model" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/adapter.py"
