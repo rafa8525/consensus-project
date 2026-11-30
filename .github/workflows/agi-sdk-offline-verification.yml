@@ -1,4 +1,4 @@
-name: AGI integrated autonomous intelligence experiment 1
+name: AGI integrated autonomous intelligence experiment 2 - peer coverage verification
 on:
   push:
     branches:
