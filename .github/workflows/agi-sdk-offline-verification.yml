@@ -1,4 +1,4 @@
-name: AGI hybrid intelligence experiment 2
+name: AGI hybrid intelligence experiment 3
 on:
   push:
     branches:
@@ -21,7 +21,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/llm-venv"
           p="$RUNNER_TEMP/llm-venv/bin/python"
           "$p" -Im pip --isolated install --no-cache-dir --no-input --retries 0 --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
-          "$p" -Im pip --isolated install --no-cache-dir --no-input --retries 0 --only-binary=:all: --index-url https://pypi.org/simple transformers==4.51.3 safetensors==0.5.3
+          "$p" -Im pip --isolated install --no-cache-dir --no-input --retries 0 --only-binary=:all: --index-url https://pypi.org/simple transformers==4.51.3 safetensors==0.5.3 openai-agents==0.26.0
           "$p" -Im pip check
       - name: Retrieve immutable model and check weights
         run: |
@@ -33,10 +33,15 @@ jobs:
             curl -fLsS --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 1100000000 "$base/$f" -o "$f"
           done
           echo 'fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe  model.safetensors' | sha256sum -c
-          curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/hybrid2.py" -o "$RUNNER_TEMP/evaluate.py"
+          curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/hybrid3.py" -o "$RUNNER_TEMP/evaluate.py"
           curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/80d0cf0a72196863d50234466d9a5aac7a81853f/research/agi_iteration001/agents_registry.json" -o "$RUNNER_TEMP/registry.json"
           curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/2a3ead13404b753e3472209644853fd6e598020d/research/agi_healing_acceptance_20261129/adapter.py" -o "$RUNNER_TEMP/adapter.py"
-      - name: Run held-out routing and peer fault recovery in network isolation
+          mkdir -p "$RUNNER_TEMP/original"
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 90 "https://codeload.github.com/rafa8525/consensus-project/tar.gz/2a3ead13404b753e3472209644853fd6e598020d" -o "$RUNNER_TEMP/original.tar.gz"
+          tar -xzf "$RUNNER_TEMP/original.tar.gz" -C "$RUNNER_TEMP/original" --strip-components=3 "consensus-project-2a3ead13404b753e3472209644853fd6e598020d/research/agi_healing_acceptance_20261129"
+      - name: Run original gateway regression and hybrid integration in network isolation
         run: |
           set -euo pipefail
-          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/evaluate.py" "$RUNNER_TEMP/model" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/adapter.py"
+          cp "$RUNNER_TEMP/evaluate.py" "$RUNNER_TEMP/original/hybrid_eval.py"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/healing_acceptance.py"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/hybrid_eval.py" "$RUNNER_TEMP/model" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/adapter.py"
