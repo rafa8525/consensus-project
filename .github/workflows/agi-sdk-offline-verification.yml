@@ -1,4 +1,4 @@
-name: AGI hybrid intelligence experiment 3
+name: AGI hybrid integration download repair
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ jobs:
   evaluate:
     if: github.run_attempt == 1 && github.event_name == 'push' && github.repository == 'rafa8525/consensus-project' && github.ref == 'refs/heads/research/sdk-offline-verification-20261128'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
         with:
@@ -30,7 +30,8 @@ jobs:
           cd "$RUNNER_TEMP/model"
           base=https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/eaa56b503cc0a8a4d15de1dd8bd2a7e95a716be2
           for f in config.json generation_config.json tokenizer.json tokenizer_config.json model.safetensors; do
-            curl -fLsS --proto '=https' --proto-redir '=https' --max-time 180 --max-filesize 1100000000 "$base/$f" -o "$f"
+            echo "Downloading pinned model file: $f"
+            curl -fLsS --proto '=https' --proto-redir '=https' --connect-timeout 30 --max-time 600 --max-filesize 1100000000 "$base/$f" -o "$f"
           done
           echo 'fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe  model.safetensors' | sha256sum -c
           curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/hybrid3.py" -o "$RUNNER_TEMP/evaluate.py"
