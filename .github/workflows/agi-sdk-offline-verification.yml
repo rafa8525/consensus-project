@@ -1,4 +1,4 @@
-name: AGI autonomous assistant experiment 1
+name: AGI autonomous assistant experiment 2 - entrypoint repair
 on:
   push:
     branches:
@@ -45,4 +45,4 @@ jobs:
           set -euo pipefail
           cp "$RUNNER_TEMP/evaluate.py" "$RUNNER_TEMP/original/assistant_eval.py"
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/healing_acceptance.py"
-          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/hybrid_eval.py" "$RUNNER_TEMP/model" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/adapter.py"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/assistant_eval.py" "$RUNNER_TEMP/model" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/adapter.py"
