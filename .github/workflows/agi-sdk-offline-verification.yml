@@ -1,4 +1,4 @@
-name: AGI custom MCP read-only verification
+name: AGI MCP structured response repair verification
 on:
   push:
     branches:
