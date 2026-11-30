@@ -1,4 +1,4 @@
-name: AGI recovery experiment 1 - dependency compatibility
+name: AGI custom MCP read-only verification
 on:
   push:
     branches:
@@ -31,7 +31,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/llm-venv"
           p="$RUNNER_TEMP/llm-venv/bin/python"
           "$p" -Im pip --isolated install --no-cache-dir --no-input --retries 0 --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
-          "$p" -Im pip --isolated install --no-cache-dir --no-input --retries 0 --only-binary=:all: --index-url https://pypi.org/simple transformers==4.51.3 safetensors==0.5.3 openai-agents==0.26.0
+          "$p" -Im pip --isolated install --no-cache-dir --no-input --retries 0 --only-binary=:all: --index-url https://pypi.org/simple transformers==4.51.3 safetensors==0.5.3 openai-agents==0.26.0 mcp==1.30.0
           "$p" -Im pip check
       - name: Retrieve immutable model and check weights
         run: |
@@ -55,3 +55,10 @@ jobs:
           python -I "$RUNNER_TEMP/preflight.py" --root "$RUNNER_TEMP/original" --entry "$RUNNER_TEMP/original/$AGI_ENTRYPOINT"
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/healing_acceptance.py"
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/$AGI_ENTRYPOINT" "$RUNNER_TEMP/model" "$RUNNER_TEMP/registry.json" "$RUNNER_TEMP/adapter.py"
+      - name: Verify actual MCP stdio protocol and read-only boundaries
+        run: |
+          set -euo pipefail
+          for f in mcp_readonly.py mcp_acceptance.py; do
+            curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/$f" -o "$RUNNER_TEMP/original/$f"
+          done
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/mcp_acceptance.py"
