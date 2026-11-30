@@ -179,7 +179,7 @@ class IntegratedGateway(UnifiedSDKGateway):
                     proposals.append((r["id"],tool,{"invalid":True} if i%6==0 else reports[tool]))
                 peer_records=[];detected=0
                 for i,(rid,tool,_) in enumerate(proposals):
-                    j=i+len(actions) if i+len(actions)<55 else i-len(actions)
+                    j=i+len(actions) if i+len(actions)<len(proposals) else i%len(actions)
                     peer,peer_tool,value=proposals[j]
                     assert peer!=rid and peer_tool==tool
                     ok=independent_check(tool,path.name,value)
@@ -187,6 +187,8 @@ class IntegratedGateway(UnifiedSDKGateway):
                     final=value if ok else reports[tool]
                     if not independent_check(tool,path.name,final):raise ValueError("peer verification failed")
                     peer_records.append({"role":rid,"peer":peer,"tool":tool,"peer_digest":digest(value),"result_digest":digest(final)})
+                assert len({p["peer"] for p in peer_records})==len(proposals)
+                assert {p["peer"] for p in peer_records}=={p[0] for p in proposals}
                 original["integrated"]={"actions":actions,"report":reports,"attempts":attempts,"fixed_attempts":fixed_attempts,"peer_records":peer_records,"detected_errors":detected,"integrity":db.execute("PRAGMA integrity_check").fetchone()[0],"synthetic_only":True,"automatic_changes":False}
         return original
 network=[];unraisable=[]
