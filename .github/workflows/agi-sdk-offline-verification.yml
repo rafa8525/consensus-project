@@ -1,4 +1,4 @@
-name: AGI Qwen attention repair verification
+name: AGI sanitized handoff experiment 2
 on:
   push:
     branches:
@@ -70,3 +70,9 @@ jobs:
             curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/$f" -o "$RUNNER_TEMP/original/$f"
           done
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/mcp_acceptance.py"
+      - name: Verify sanitized handoff replay and recovery
+        run: |
+          set -euo pipefail
+          curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/handoff_acceptance.py" -o "$RUNNER_TEMP/original/handoff_acceptance.py"
+          python -Im py_compile "$RUNNER_TEMP/original/handoff_acceptance.py"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/handoff_acceptance.py"
