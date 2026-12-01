@@ -2,10 +2,13 @@
 import hashlib,json,sqlite3,sys,tempfile,time,torch
 from contextlib import closing
 from pathlib import Path
-from transformers import AutoTokenizer,AutoModelForCausalLM
+from transformers import AutoTokenizer,AutoModelForCausalLM,AutoConfig
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from attention_repair import normalize
 torch.set_num_threads(2)
 t=AutoTokenizer.from_pretrained(sys.argv[1],local_files_only=True,trust_remote_code=False,padding_side="left")
-m=AutoModelForCausalLM.from_pretrained(sys.argv[1],local_files_only=True,trust_remote_code=False,use_safetensors=True).eval()
+cfg=normalize(AutoConfig.from_pretrained(sys.argv[1],local_files_only=True,trust_remote_code=False))
+m=AutoModelForCausalLM.from_pretrained(sys.argv[1],config=cfg,local_files_only=True,trust_remote_code=False,use_safetensors=True,attn_implementation="sdpa").eval()
 registry=json.loads(Path(sys.argv[2]).read_text())["agents"]
 import importlib.util
 spec=importlib.util.spec_from_file_location("certified_adapter",sys.argv[3])
