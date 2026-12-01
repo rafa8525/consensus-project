@@ -1,4 +1,4 @@
-name: AGI MCP structured response repair verification
+name: AGI Qwen attention repair verification
 on:
   push:
     branches:
@@ -49,6 +49,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/original"
           curl -fsSL --proto '=https' --proto-redir '=https' --max-time 90 "https://codeload.github.com/rafa8525/consensus-project/tar.gz/2a3ead13404b753e3472209644853fd6e598020d" -o "$RUNNER_TEMP/original.tar.gz"
           tar -xzf "$RUNNER_TEMP/original.tar.gz" -C "$RUNNER_TEMP/original" --strip-components=3 "consensus-project-2a3ead13404b753e3472209644853fd6e598020d/research/agi_healing_acceptance_20261129"
+      - name: Verify Qwen attention repair against original checkpoint
+        run: |
+          set -euo pipefail
+          for f in attention_repair.py attention_acceptance.py; do
+            curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/$f" -o "$RUNNER_TEMP/original/$f"
+            python -Im py_compile "$RUNNER_TEMP/original/$f"
+          done
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/attention_acceptance.py" "$RUNNER_TEMP/model"
       - name: Run original gateway regression and hybrid integration in network isolation
         run: |
           set -euo pipefail
