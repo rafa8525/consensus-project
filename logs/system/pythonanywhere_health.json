@@ -1,6 +1,6 @@
 {
   "acs01_orchestrator": {
-    "age_seconds": 46912.7,
+    "age_seconds": 46985.9,
     "agent": "ACS-01",
     "cadence": "daily",
     "health_status": "ok",
@@ -13,7 +13,7 @@
   "active_branch": "v1.1-dev",
   "agents": {
     "ACS-01": {
-      "age_seconds": 46912.7,
+      "age_seconds": 46985.9,
       "agent": "ACS-01",
       "cadence": "daily",
       "health_status": "ok",
@@ -24,7 +24,7 @@
       "verified": true
     },
     "ACS-02": {
-      "age_seconds": 47025.7,
+      "age_seconds": 47098.9,
       "agent": "ACS-02",
       "health_status": "healthy",
       "last_execution_utc": "2026-11-30T18:00:50.293699+00:00",
@@ -34,7 +34,7 @@
       "verified": true
     },
     "ACS-03": {
-      "age_seconds": 51.6,
+      "age_seconds": 65.3,
       "agent": "ACS-03",
       "diagnostics": {
         "components": [
@@ -62,7 +62,7 @@
         "diagnostics_status": "available"
       },
       "health_status": "execution_failure",
-      "last_execution_utc": "2026-12-01T07:03:44.425192+00:00",
+      "last_execution_utc": "2026-12-01T07:04:43.926522+00:00",
       "role": "Health Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -82,7 +82,7 @@
         "overall_status": "warning"
       },
       "health_status": "warning",
-      "last_execution_utc": "2026-12-01T07:04:30.619790+00:00",
+      "last_execution_utc": "2026-12-01T07:05:43.797519+00:00",
       "role": "Infrastructure Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -103,7 +103,7 @@
         "warning_count": 10
       },
       "health_status": "execution_failure",
-      "last_execution_utc": "2026-12-01T07:04:35.988266+00:00",
+      "last_execution_utc": "2026-12-01T07:05:49.143473+00:00",
       "role": "Continuity Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -140,7 +140,7 @@
       "size": 39
     }
   ],
-  "generated_at_utc": "2026-12-01T07:04:36.034464+00:00",
+  "generated_at_utc": "2026-12-01T07:05:49.195963+00:00",
   "git": {
     "last_commit": {
       "ok": true,
