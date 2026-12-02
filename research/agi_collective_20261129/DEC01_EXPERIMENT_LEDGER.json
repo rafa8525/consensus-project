@@ -45,7 +45,9 @@
     },
     {
       "id": "DEC01-EXPERIMENT-3",
-      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
+      "owner": "foreground",
+      "scope": "Version-pinned reproducibility audit and private offline local source acceptance; no CI dispatch or paid inference",
+      "status": "reserved"
     },
     {
       "id": "DEC01-EXPERIMENT-4",
@@ -82,5 +84,9 @@
     46740016292,
     46740551125
   ],
-  "active_reservation": null
+  "active_reservation": {
+    "id": "DEC01-EXPERIMENT-3",
+    "owner": "foreground",
+    "scope": "Version-pinned reproducibility audit and private offline local source acceptance; no CI dispatch or paid inference"
+  }
 }
