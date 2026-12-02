@@ -6,7 +6,9 @@
   "slots": [
     {
       "id": "DEC01-EXPERIMENT-1",
-      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
+      "status": "reserved",
+      "owner": "foreground",
+      "scope": "Existing ChatGPT read-only connector coordinator; no GitHub workflow, paid inference, external writes, or live gateway deployment"
     },
     {
       "id": "DEC01-EXPERIMENT-2",
@@ -34,7 +36,8 @@
       "Verify committed reservation and exclusive ownership before execution; count failed attempts; never recycle slots.",
       "Record terminal outcome before releasing exclusive reservation."
     ],
-    "enforcement": "documented_only_not_runtime_verified"
+    "enforcement": "GitHub conditional update verified via synthetic stale SHA rejection HTTP 409; scheduled execution remains disabled",
+    "evidence_commit": "9d9411705028ecabab1ee30d4d6933c8f3e6b582"
   },
   "history_reconciliation": {
     "source": "GitHub branch workflow history and conversation authorization order",
@@ -47,5 +50,6 @@
     46737925429,
     46740016292,
     46740551125
-  ]
+  ],
+  "active_reservation": "DEC01-EXPERIMENT-1"
 }
