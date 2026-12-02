@@ -10,7 +10,9 @@
     },
     {
       "id": "DEC01-EXPERIMENT-2",
-      "status": "historical_attempt_pending_reconciliation"
+      "status": "completed_success",
+      "run": 46740016292,
+      "job": 142974288941
     },
     {
       "id": "DEC01-EXPERIMENT-3",
@@ -28,5 +30,15 @@
       "status": "blocked_pending_reconciliation"
     }
   ],
-  "policy": "Ledger initialization only; not five execution reservations. Count all attempts including failures across scheduled and foreground runs. No execution until authoritative run reconciliation, zero additional cost and atomic exclusive reservation are verified. No personal data, production changes or live activation."
+  "policy": "Ledger initialization only; not five execution reservations. Count all attempts including failures across scheduled and foreground runs. No execution until authoritative run reconciliation, zero additional cost and atomic exclusive reservation are verified. No personal data, production changes or live activation.",
+  "reservation_protocol": {
+    "method": "GitHub contents API conditional update using current ledger blob SHA",
+    "rules": [
+      "Read latest ledger; fail closed if execution_enabled is false or any reservation is active or history is uncertain.",
+      "Reserve only next unused slot by conditional update of the same ledger file; never execute on conflict or ambiguous response.",
+      "Verify committed reservation and exclusive ownership before execution; count failed attempts; never recycle slots.",
+      "Record terminal outcome before releasing exclusive reservation."
+    ],
+    "enforcement": "documented_only_not_runtime_verified"
+  }
 }
