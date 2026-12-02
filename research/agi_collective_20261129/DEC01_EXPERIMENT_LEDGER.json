@@ -6,28 +6,32 @@
   "slots": [
     {
       "id": "DEC01-EXPERIMENT-1",
-      "status": "historical_attempt_pending_reconciliation"
+      "status": "completed_success_ui_evidence",
+      "workflow_number": 46,
+      "commit_prefix": "2bb0f08"
     },
     {
       "id": "DEC01-EXPERIMENT-2",
       "status": "completed_success",
       "run": 46740016292,
-      "job": 142974288941
+      "job": 142974288941,
+      "workflow_number": 47
     },
     {
       "id": "DEC01-EXPERIMENT-3",
       "status": "completed_success",
       "commit": "9bc29a4bebd56b78e3e36e09d59d6e3cc746c0d8",
       "run": 46740551125,
-      "job": 142976191180
+      "job": 142976191180,
+      "workflow_number": 48
     },
     {
       "id": "DEC01-EXPERIMENT-4",
-      "status": "blocked_pending_reconciliation"
+      "status": "blocked_pending_exclusive_reservation_and_current_budget_verification"
     },
     {
       "id": "DEC01-EXPERIMENT-5",
-      "status": "blocked_pending_reconciliation"
+      "status": "blocked_pending_exclusive_reservation_and_current_budget_verification"
     }
   ],
   "policy": "Ledger initialization only; not five execution reservations. Count all attempts including failures across scheduled and foreground runs. No execution until authoritative run reconciliation, zero additional cost and atomic exclusive reservation are verified. No personal data, production changes or live activation.",
@@ -40,5 +44,11 @@
       "Record terminal outcome before releasing exclusive reservation."
     ],
     "enforcement": "documented_only_not_runtime_verified"
+  },
+  "history_reconciliation": {
+    "source": "Owner-provided GitHub Actions branch history screenshots, December 1 2026 17:02 Pacific",
+    "completed_runs": 3,
+    "remaining_provisional": 2,
+    "scope": "branch workflow history only; current concurrency and other attempts not independently established"
   }
 }
