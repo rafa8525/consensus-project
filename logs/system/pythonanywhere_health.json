@@ -1,6 +1,6 @@
 {
   "acs01_orchestrator": {
-    "age_seconds": 46.5,
+    "age_seconds": 46820.5,
     "agent": "ACS-01",
     "cadence": "daily",
     "health_status": "ok",
@@ -13,7 +13,7 @@
   "active_branch": "v1.1-dev",
   "agents": {
     "ACS-01": {
-      "age_seconds": 46.5,
+      "age_seconds": 46820.5,
       "agent": "ACS-01",
       "cadence": "daily",
       "health_status": "ok",
@@ -24,7 +24,7 @@
       "verified": true
     },
     "ACS-02": {
-      "age_seconds": 193.2,
+      "age_seconds": 46967.2,
       "agent": "ACS-02",
       "health_status": "healthy",
       "last_execution_utc": "2026-12-01T18:00:54.415830+00:00",
@@ -34,7 +34,7 @@
       "verified": true
     },
     "ACS-03": {
-      "age_seconds": 178.6,
+      "age_seconds": 46952.6,
       "agent": "ACS-03",
       "diagnostics": {
         "components": [
@@ -69,7 +69,7 @@
       "verified": true
     },
     "ACS-04": {
-      "age_seconds": 6.2,
+      "age_seconds": 5.5,
       "agent": "ACS-04",
       "diagnostics": {
         "findings": [
@@ -82,14 +82,14 @@
         "overall_status": "warning"
       },
       "health_status": "warning",
-      "last_execution_utc": "2026-12-01T18:04:01.423599+00:00",
+      "last_execution_utc": "2026-12-02T07:03:36.120922+00:00",
       "role": "Infrastructure Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
       "verified": true
     },
     "ACS-05": {
-      "age_seconds": 0.5,
+      "age_seconds": 0.1,
       "agent": "ACS-05",
       "diagnostics": {
         "critical_count": 10,
@@ -103,7 +103,7 @@
         "warning_count": 10
       },
       "health_status": "execution_failure",
-      "last_execution_utc": "2026-12-01T18:04:07.148024+00:00",
+      "last_execution_utc": "2026-12-02T07:03:41.518101+00:00",
       "role": "Continuity Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -121,7 +121,7 @@
     {
       "exists": true,
       "is_dir": true,
-      "mtime_utc": "2026-12-01T18:00:53.299270+00:00",
+      "mtime_utc": "2026-12-02T06:01:07.441934+00:00",
       "path": "memory",
       "size": 4096
     },
@@ -140,7 +140,7 @@
       "size": 39
     }
   ],
-  "generated_at_utc": "2026-12-01T18:04:07.578508+00:00",
+  "generated_at_utc": "2026-12-02T07:03:41.612952+00:00",
   "git": {
     "last_commit": {
       "ok": true,
