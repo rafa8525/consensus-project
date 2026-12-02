@@ -6,9 +6,20 @@
   "slots": [
     {
       "id": "DEC01-EXPERIMENT-1",
-      "status": "reserved",
+      "status": "completed_partial",
       "owner": "foreground",
-      "scope": "Existing ChatGPT read-only connector coordinator; no GitHub workflow, paid inference, external writes, or live gateway deployment"
+      "scope": "Existing ChatGPT read-only connector coordinator; no GitHub workflow, paid inference, external writes, or live gateway deployment",
+      "evidence": {
+        "existing_connector_reads": true,
+        "cross_source_analysis": true,
+        "followup_search": true,
+        "prior_knowledge_retrieved": true,
+        "original_gateway_execution": false,
+        "paid_api_calls": 0,
+        "production_agents": 0,
+        "personal_records_published": false
+      },
+      "limitations": "Host ChatGPT coordinator only; original gateway not connected; no independent specialist runtime."
     },
     {
       "id": "DEC01-EXPERIMENT-2",
@@ -43,7 +54,7 @@
     "source": "GitHub branch workflow history and conversation authorization order",
     "completed_prior_runs": 3,
     "new_workflow_runs_observed": 0,
-    "remaining_provisional": 5,
+    "remaining_provisional": 4,
     "scope": "GitHub branch workflow runs only; other experiment attempts and concurrent work not independently established"
   },
   "prior_authorization_runs": [
@@ -51,5 +62,5 @@
     46740016292,
     46740551125
   ],
-  "active_reservation": "DEC01-EXPERIMENT-1"
+  "active_reservation": null
 }
