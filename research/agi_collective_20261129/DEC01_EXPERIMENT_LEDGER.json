@@ -23,7 +23,9 @@
     },
     {
       "id": "DEC01-EXPERIMENT-2",
-      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
+      "owner": "foreground",
+      "scope": "Private local baseline source execution, synthetic inputs, no network or paid inference",
+      "status": "reserved"
     },
     {
       "id": "DEC01-EXPERIMENT-3",
@@ -45,7 +47,8 @@
       "Read latest ledger; fail closed if execution_enabled is false or any reservation is active or history is uncertain.",
       "Reserve only next unused slot by conditional update of the same ledger file; never execute on conflict or ambiguous response.",
       "Verify committed reservation and exclusive ownership before execution; count failed attempts; never recycle slots.",
-      "Record terminal outcome before releasing exclusive reservation."
+      "Record terminal outcome before releasing exclusive reservation.",
+      "Foreground-only local zero-cost execution may be explicitly reserved by conditional update after scheduled monitoring ends; execution_enabled remains false for scheduler."
     ],
     "enforcement": "GitHub conditional update verified via synthetic stale SHA rejection HTTP 409; scheduled execution remains disabled",
     "evidence_commit": "9d9411705028ecabab1ee30d4d6933c8f3e6b582"
@@ -55,12 +58,17 @@
     "completed_prior_runs": 3,
     "new_workflow_runs_observed": 0,
     "remaining_provisional": 4,
-    "scope": "GitHub branch workflow runs only; other experiment attempts and concurrent work not independently established"
+    "scope": "GitHub branch workflow runs only; other experiment attempts and concurrent work not independently established",
+    "foreground_check": "Scheduled monitoring finished; 48 branch workflow runs, no new runs after baseline; post-baseline commits reviewed; one recorded experiment completed. Private local stdlib execution requires no paid service."
   },
   "prior_authorization_runs": [
     46737925429,
     46740016292,
     46740551125
   ],
-  "active_reservation": null
+  "active_reservation": {
+    "id": "DEC01-EXPERIMENT-2",
+    "owner": "foreground",
+    "scope": "Private local baseline source execution, synthetic inputs, no network or paid inference"
+  }
 }
