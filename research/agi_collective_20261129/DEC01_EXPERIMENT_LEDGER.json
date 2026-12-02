@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01",
+  "limit_total": 5,
+  "execution_enabled": false,
+  "baseline_run": 46740016292,
+  "slots": [
+    {
+      "id": "DEC01-EXPERIMENT-1",
+      "status": "historical_attempt_pending_reconciliation"
+    },
+    {
+      "id": "DEC01-EXPERIMENT-2",
+      "status": "historical_attempt_pending_reconciliation"
+    },
+    {
+      "id": "DEC01-EXPERIMENT-3",
+      "status": "completed_success",
+      "commit": "9bc29a4bebd56b78e3e36e09d59d6e3cc746c0d8",
+      "run": 46740551125,
+      "job": 142976191180
+    },
+    {
+      "id": "DEC01-EXPERIMENT-4",
+      "status": "blocked_pending_reconciliation"
+    },
+    {
+      "id": "DEC01-EXPERIMENT-5",
+      "status": "blocked_pending_reconciliation"
+    }
+  ],
+  "policy": "Ledger initialization only; not five execution reservations. Count all attempts including failures across scheduled and foreground runs. No execution until authoritative run reconciliation, zero additional cost and atomic exclusive reservation are verified. No personal data, production changes or live activation."
+}
