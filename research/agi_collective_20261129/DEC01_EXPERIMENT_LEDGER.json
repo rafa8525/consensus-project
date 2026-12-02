@@ -2,39 +2,30 @@
   "date": "2026-12-01",
   "limit_total": 5,
   "execution_enabled": false,
-  "baseline_run": 46740016292,
+  "baseline_run": 46740551125,
   "slots": [
     {
       "id": "DEC01-EXPERIMENT-1",
-      "status": "completed_success_ui_evidence",
-      "workflow_number": 46,
-      "commit_prefix": "2bb0f08"
+      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
     },
     {
       "id": "DEC01-EXPERIMENT-2",
-      "status": "completed_success",
-      "run": 46740016292,
-      "job": 142974288941,
-      "workflow_number": 47
+      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
     },
     {
       "id": "DEC01-EXPERIMENT-3",
-      "status": "completed_success",
-      "commit": "9bc29a4bebd56b78e3e36e09d59d6e3cc746c0d8",
-      "run": 46740551125,
-      "job": 142976191180,
-      "workflow_number": 48
+      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
     },
     {
       "id": "DEC01-EXPERIMENT-4",
-      "status": "blocked_pending_exclusive_reservation_and_current_budget_verification"
+      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
     },
     {
       "id": "DEC01-EXPERIMENT-5",
-      "status": "blocked_pending_exclusive_reservation_and_current_budget_verification"
+      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
     }
   ],
-  "policy": "Ledger initialization only; not five execution reservations. Count all attempts including failures across scheduled and foreground runs. No execution until authoritative run reconciliation, zero additional cost and atomic exclusive reservation are verified. No personal data, production changes or live activation.",
+  "policy": "Five additional experiments authorized after run 46740551125 was initiated. Prior authorization runs excluded. Keep execution disabled until exclusive ownership, all attempts and zero incremental cost are established. No personal data, production changes or live activation.",
   "reservation_protocol": {
     "method": "GitHub contents API conditional update using current ledger blob SHA",
     "rules": [
@@ -46,9 +37,15 @@
     "enforcement": "documented_only_not_runtime_verified"
   },
   "history_reconciliation": {
-    "source": "Owner-provided GitHub Actions branch history screenshots, December 1 2026 17:02 Pacific",
-    "completed_runs": 3,
-    "remaining_provisional": 2,
-    "scope": "branch workflow history only; current concurrency and other attempts not independently established"
-  }
+    "source": "GitHub branch workflow history and conversation authorization order",
+    "completed_prior_runs": 3,
+    "new_workflow_runs_observed": 0,
+    "remaining_provisional": 5,
+    "scope": "GitHub branch workflow runs only; other experiment attempts and concurrent work not independently established"
+  },
+  "prior_authorization_runs": [
+    46737925429,
+    46740016292,
+    46740551125
+  ]
 }
