@@ -1,4 +1,4 @@
-name: AGI bounded pull integration experiment 3
+name: AGI loop 2 model-generated plan acceptance
 on:
   push:
     branches:
@@ -82,3 +82,13 @@ jobs:
           curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/pull_acceptance.py" -o "$RUNNER_TEMP/original/pull_acceptance.py"
           python -Im py_compile "$RUNNER_TEMP/original/pull_acceptance.py"
           sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/pull_acceptance.py"
+      - name: Evaluate actual model-generated plans in original coordinator
+        run: |
+          set -euo pipefail
+          for f in coordinator.py consensus_cycle.py; do
+            curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_healing_acceptance_20261129/$f" -o "$RUNNER_TEMP/original/$f"
+            python -Im py_compile "$RUNNER_TEMP/original/$f"
+          done
+          curl -fsS --proto '=https' --max-time 30 "https://raw.githubusercontent.com/rafa8525/consensus-project/$GITHUB_SHA/research/agi_collective_20261129/model_plan_acceptance.py" -o "$RUNNER_TEMP/original/model_plan_acceptance.py"
+          python -Im py_compile "$RUNNER_TEMP/original/model_plan_acceptance.py"
+          sudo unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- env -i HOME="$RUNNER_TEMP/empty-home" PATH=/usr/bin:/bin OPENAI_AGENTS_DISABLE_TRACING=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$RUNNER_TEMP/llm-venv/bin/python" -I "$RUNNER_TEMP/original/model_plan_acceptance.py" "$RUNNER_TEMP/model"
