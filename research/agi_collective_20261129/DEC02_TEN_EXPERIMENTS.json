@@ -1,9 +1,17 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 4,
+  "remaining": 3,
   "scheduler_enabled": false,
-  "active": null,
+  "active": {
+    "id": 7,
+    "scope": "One standard public GitHub runner offline Qwen inference on synthetic plans; no credentials, live tools, artifacts, caches or deployment",
+    "loop": 2,
+    "items": [
+      7,
+      8
+    ]
+  },
   "completed": [
     {
       "id": 1,
