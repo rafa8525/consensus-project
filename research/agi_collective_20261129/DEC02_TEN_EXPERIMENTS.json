@@ -1,18 +1,9 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
-  "limit": 10,
-  "remaining": 0,
+  "limit": 30,
+  "remaining": 20,
   "scheduler_enabled": false,
-  "active": {
-    "id": 10,
-    "loop": 2,
-    "items": [
-      7
-    ],
-    "scope": "One final standard public runner: frozen Qwen hidden-state embeddings and supervised prototype classifier, fixed synthetic training and holdout data; no live tools or credentials",
-    "workflow_commit": "debd071c4135a61705661659cf14a9e6b0942c6f",
-    "workflow_run": 47061381872
-  },
+  "active": null,
   "completed": [
     {
       "id": 1,
@@ -156,6 +147,24 @@
       "total": 12,
       "paid_calls": 0,
       "production_changes": 0
+    },
+    {
+      "id": 10,
+      "loop": 2,
+      "items": [
+        7
+      ],
+      "scope": "One final standard public runner: frozen Qwen hidden-state embeddings and supervised prototype classifier, fixed synthetic training and holdout data; no live tools or credentials",
+      "workflow_commit": "debd071c4135a61705661659cf14a9e6b0942c6f",
+      "workflow_run": 47061381872,
+      "status": "failed_acceptance",
+      "passed": 10,
+      "total": 17,
+      "actual_inference": true,
+      "regression_tests": 156,
+      "paid_calls": 0,
+      "production_changes": 0,
+      "limitations": "Seven misclassifications, including three denied requests; independent test scope denied execution."
     }
   ],
   "parity_tracker": {
@@ -215,7 +224,7 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "embedding_classifier_submitted",
+        "state": "semantic_classifier_partial_10_of_17",
         "attempts": [
           7,
           8,
@@ -289,5 +298,10 @@
       6
     ],
     "next_pass_rule": "Investigate actual runtime access and supported authenticated transport before further synthetic tests; no claims of operational parity without real acceptance evidence."
+  },
+  "authorization_extension": {
+    "limit": 20,
+    "remaining": 20,
+    "scope": "Items 7 and 8 only; bounded zero-cost experiments; no new credentials, unauthorized production changes or live production agent activation; preserve safeguards"
   }
 }
