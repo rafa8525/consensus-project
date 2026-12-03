@@ -3,10 +3,7 @@
   "limit": 10,
   "remaining": 7,
   "scheduler_enabled": false,
-  "active": {
-    "id": 3,
-    "scope": "Isolated bounded direct Python execution, truthful exit reporting, regression and fault injection; no production deployment"
-  },
+  "active": null,
   "completed": [
     {
       "id": 1,
@@ -33,6 +30,19 @@
       "combined_passed": 39,
       "archive_sha256": "6e1723a059c613e7d054bcd33bd99c1ef21a8736e1eebe44cad2865a34ebd28f",
       "limitations": "Local candidate; direct function hangs and live model/tool runtime unresolved; subprocess timeout 120s not validated for production. No deployment.",
+      "paid_calls": 0,
+      "production_changes": 0
+    },
+    {
+      "id": 3,
+      "status": "completed_partial",
+      "baseline_tests_passed": 39,
+      "candidate_tests_passed": 41,
+      "new_worker_tests": 10,
+      "gateway_resource_warnings": 0,
+      "candidate_blob": "fe10ce1696e2ebfadadaa4b29a4b980341b10279",
+      "archive_sha256": "2cc35417420ecfe93650de5dde8a03282ee6bfe0d4aa2b11183c6666c3857c2c",
+      "limitations": "Local research candidate; previous in-memory dispatcher mocks exercised on baseline only, new subprocess tests replace dispatcher checks; default deadline production suitability unverified; not a security sandbox; detached descendants and deliberate exit spoofing not covered. Independent model and live tool execution unresolved.",
       "paid_calls": 0,
       "production_changes": 0
     }
