@@ -3,10 +3,7 @@
   "limit": 10,
   "remaining": 6,
   "scheduler_enabled": false,
-  "active": {
-    "id": 4,
-    "scope": "Parity item 1/2: isolated durable coordinator job spool, crash/restart and concurrent synthetic workers; no deployment or live tools"
-  },
+  "active": null,
   "completed": [
     {
       "id": 1,
@@ -48,6 +45,95 @@
       "limitations": "Local research candidate; previous in-memory dispatcher mocks exercised on baseline only, new subprocess tests replace dispatcher checks; default deadline production suitability unverified; not a security sandbox; detached descendants and deliberate exit spoofing not covered. Independent model and live tool execution unresolved.",
       "paid_calls": 0,
       "production_changes": 0
+    },
+    {
+      "id": 4,
+      "status": "completed_partial",
+      "loop": 1,
+      "items": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tests_passed": 48,
+      "new_tests": 7,
+      "parallel_processes": 4,
+      "archive_sha256": "033d8e743eb11acac87fabb3c51a658bebdda31fb60e85d132422a2a3e76fc7a",
+      "limitations": "Synthetic read-only jobs; trusted callbacks and receipt writers; 30-second lease no renewal; no independent deployed runtime, model or live connector. Crash after inner commit recovered. No claim of parity.",
+      "paid_calls": 0,
+      "production_changes": 0
     }
-  ]
+  ],
+  "parity_tracker": {
+    "loop": 1,
+    "next_item": 5,
+    "fully_verified": 0,
+    "items": [
+      {
+        "id": 1,
+        "name": "Persistent execution",
+        "state": "offline_verified",
+        "attempts": [
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Resume interrupted tasks",
+        "state": "offline_verified",
+        "attempts": [
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Automatic error recovery",
+        "state": "offline_verified",
+        "attempts": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Parallel task execution",
+        "state": "offline_verified",
+        "attempts": [
+          4
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Automatic task delegation",
+        "state": "pending",
+        "attempts": []
+      },
+      {
+        "id": 6,
+        "name": "Inter-agent communication",
+        "state": "pending",
+        "attempts": []
+      },
+      {
+        "id": 7,
+        "name": "Independent model-driven planning",
+        "state": "blocked_runtime",
+        "attempts": []
+      },
+      {
+        "id": 8,
+        "name": "Direct tool invocation",
+        "state": "blocked_transport",
+        "attempts": []
+      },
+      {
+        "id": 9,
+        "name": "Single-prompt goal execution",
+        "state": "pending",
+        "attempts": []
+      }
+    ],
+    "revisit_policy": "Complete first pass in order; revisit incomplete items only with new evidence; no production changes, spending or live activation; count only independently verified operational outcomes as complete."
+  }
 }
