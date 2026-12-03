@@ -195,7 +195,8 @@
         "attempts": [
           3,
           4
-        ]
+        ],
+        "audit_warning": "Full archive suite has unresolved failures in original recovery tests"
       },
       {
         "id": 4,
@@ -203,7 +204,8 @@
         "state": "offline_verified",
         "attempts": [
           4
-        ]
+        ],
+        "audit_warning": "Full archive suite has unresolved worker/dispatch failures"
       },
       {
         "id": 5,
@@ -303,5 +305,38 @@
     "limit": 20,
     "remaining": 20,
     "scope": "Items 7 and 8 only; bounded zero-cost experiments; no new credentials, unauthorized production changes or live production agent activation; preserve safeguards"
+  },
+  "audit": {
+    "date": "2026-12-02 Pacific",
+    "scope": "Source and ledger inspection, actual experiment logs, fresh extracted archive test discovery and gateway checks",
+    "archive_hashes_match": 3,
+    "discoverable_tests": {
+      "total": 60,
+      "passed": 53,
+      "failed": 7
+    },
+    "gateway_tests": {
+      "total": 10,
+      "passed": 10,
+      "resource_warnings": 0
+    },
+    "failed_tests": [
+      "test_original_dispatch_and_replay",
+      "test_original_dispatch_failure_truthful",
+      "test_original_singleton",
+      "test_original_transient_recovery",
+      "test_exit_codes",
+      "test_subprocess_timeout",
+      "test_true"
+    ],
+    "limitations": [
+      "Failure causes not yet isolated; old mocks may be incompatible with subprocess implementation.",
+      "Model evaluation scope derived from expected label; incorrect plans not executed; no live authorization verification.",
+      "Coordinator explicitly returns full_objective_verified=false, direct_tool_invocation=false, independent_model_runtime=false.",
+      "Peer review consists of deterministic receipt hashes, not independent model review.",
+      "No direct authenticated host execution."
+    ],
+    "next": "Resolve full-suite failures or document legitimate test migration; establish host-local readonly execution path before more model-only runs; independent holdout and least privilege acceptance.",
+    "fully_verified": 0
   }
 }
