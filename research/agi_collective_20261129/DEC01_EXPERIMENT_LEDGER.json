@@ -82,7 +82,9 @@
     },
     {
       "id": "DEC01-EXPERIMENT-5",
-      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
+      "owner": "foreground",
+      "scope": "Private local original gateway source integrity and end-to-end execution; existing ChatGPT read-only connector handoff if policy verified; no paid inference, CI, deployment, new credentials or production activation",
+      "status": "reserved"
     }
   ],
   "policy": "Five additional experiments authorized after run 46740551125 was initiated. Prior authorization runs excluded. Keep execution disabled until exclusive ownership, all attempts and zero incremental cost are established. No personal data, production changes or live activation.",
@@ -111,5 +113,9 @@
     46740016292,
     46740551125
   ],
-  "active_reservation": null
+  "active_reservation": {
+    "id": "DEC01-EXPERIMENT-5",
+    "owner": "foreground",
+    "scope": "Private local original gateway source integrity and end-to-end execution; existing ChatGPT read-only connector handoff if policy verified; no paid inference, CI, deployment, new credentials or production activation"
+  }
 }
