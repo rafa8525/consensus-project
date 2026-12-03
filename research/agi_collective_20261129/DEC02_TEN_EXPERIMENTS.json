@@ -306,6 +306,13 @@
             },
             "documentation_sites": 15,
             "experiment_consumed": 0
+          },
+          {
+            "route": "Operator host diagnostics and dedicated authorization approval",
+            "evidence": "Operator reports google-auth, requests and sqlite3 available. Existing inspected token declarations do not meet dual Google read-only scope requirement. No live API calls verified.",
+            "authorization": "Prepare separate Gmail and Calendar read-only OAuth authorization; reuse existing client if suitable, preserve existing credentials/services, no additional spending.",
+            "status": "client_type_and_consent_flow_pending",
+            "experiment_consumed": 0
           }
         ]
       },
