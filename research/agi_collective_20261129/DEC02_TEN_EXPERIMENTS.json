@@ -1,9 +1,12 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 8,
+  "remaining": 7,
   "scheduler_enabled": false,
-  "active": null,
+  "active": {
+    "id": 3,
+    "scope": "Isolated bounded direct Python execution, truthful exit reporting, regression and fault injection; no production deployment"
+  },
   "completed": [
     {
       "id": 1,
