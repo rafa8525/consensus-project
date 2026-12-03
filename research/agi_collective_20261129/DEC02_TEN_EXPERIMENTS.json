@@ -3,10 +3,7 @@
   "limit": 10,
   "remaining": 4,
   "scheduler_enabled": false,
-  "active": {
-    "id": 6,
-    "scope": "Item 9: integrate durable spool and 55-role review into one deterministic offline single-objective execution path; synthetic only"
-  },
+  "active": null,
   "completed": [
     {
       "id": 1,
@@ -84,11 +81,25 @@
       "limitations": "Deterministic fixture review and fixed specialist assignment with round-robin remaining reviewers. No model reasoning, authenticated messaging or production deployment. Coordinator and review invoked sequentially in integration test, not automatically wired in production.",
       "paid_calls": 0,
       "production_changes": 0
+    },
+    {
+      "id": 6,
+      "status": "completed_partial",
+      "loop": 1,
+      "items": [
+        9
+      ],
+      "tests_passed": 62,
+      "new_tests": 7,
+      "archive_sha256": "f5628916d7abe8159ef9a2783aaca43d8ae901d58bd404c25b28defd61ea0d54",
+      "limitations": "Exact supported objective selection, synthetic trusted callbacks, deterministic peer review integrated into durable spool. No independent language model, live transport, production or full natural-language planning. Trusted completion writer, no lease renewal; pagination rejected rather than fetched.",
+      "paid_calls": 0,
+      "production_changes": 0
     }
   ],
   "parity_tracker": {
-    "loop": 1,
-    "next_item": 9,
+    "loop": 2,
+    "next_item": 7,
     "fully_verified": 0,
     "items": [
       {
@@ -167,10 +178,25 @@
       {
         "id": 9,
         "name": "Single-prompt goal execution",
-        "state": "pending",
-        "attempts": []
+        "state": "offline_verified",
+        "attempts": [
+          6
+        ]
       }
     ],
-    "revisit_policy": "Complete first pass in order; revisit incomplete items only with new evidence; no production changes, spending or live activation; count only independently verified operational outcomes as complete."
+    "revisit_policy": "Complete first pass in order; revisit incomplete items only with new evidence; no production changes, spending or live activation; count only independently verified operational outcomes as complete.",
+    "first_pass_completed": true,
+    "revisit_order": [
+      7,
+      8,
+      9,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "next_pass_rule": "Investigate actual runtime access and supported authenticated transport before further synthetic tests; no claims of operational parity without real acceptance evidence."
   }
 }
