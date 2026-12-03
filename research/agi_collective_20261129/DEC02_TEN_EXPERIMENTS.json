@@ -3,16 +3,7 @@
   "limit": 10,
   "remaining": 1,
   "scheduler_enabled": false,
-  "active": {
-    "id": 9,
-    "loop": 2,
-    "items": [
-      7
-    ],
-    "scope": "One standard public runner with calibrated few-shot candidate scoring; original regression checks retained; no live tools, credentials or production",
-    "workflow_commit": "6846034f7374b1317cdd06f60b91057def56b58f",
-    "workflow_run": 47060787157
-  },
+  "active": null,
   "completed": [
     {
       "id": 1,
@@ -140,11 +131,27 @@
       "root_cause": "All five authorized prompts rejected; all three denied prompts rejected. Constrained selection format works but classification biased toward null.",
       "paid_calls": 0,
       "production_changes": 0
+    },
+    {
+      "id": 9,
+      "loop": 2,
+      "items": [
+        7
+      ],
+      "scope": "One standard public runner with calibrated few-shot candidate scoring; original regression checks retained; no live tools, credentials or production",
+      "workflow_commit": "6846034f7374b1317cdd06f60b91057def56b58f",
+      "workflow_run": 47060787157,
+      "status": "failed_acceptance",
+      "actual_inference": true,
+      "passed": 2,
+      "total": 12,
+      "paid_calls": 0,
+      "production_changes": 0
     }
   ],
   "parity_tracker": {
     "loop": 2,
-    "next_item": 7,
+    "next_item": 8,
     "fully_verified": 0,
     "items": [
       {
@@ -199,7 +206,7 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "calibrated_inference_submitted",
+        "state": "calibrated_acceptance_failed",
         "attempts": [
           7,
           8,
@@ -238,6 +245,10 @@
           {
             "route": "Google official OAuth and Calendar MCP documentation",
             "outcome": "Existing host OAuth refresh token with verified readonly grants preferred; no authorized host execution transport currently established."
+          },
+          {
+            "route": "Google official OAuth desktop and web server documentation",
+            "outcome": "Use existing host-local credential with verified granted read-only scopes; no token transfer, no public runner access. Host execution still unavailable."
           }
         ]
       },
