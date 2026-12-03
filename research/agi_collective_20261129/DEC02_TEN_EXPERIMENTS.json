@@ -1,9 +1,12 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 5,
+  "remaining": 4,
   "scheduler_enabled": false,
-  "active": null,
+  "active": {
+    "id": 6,
+    "scope": "Item 9: integrate durable spool and 55-role review into one deterministic offline single-objective execution path; synthetic only"
+  },
   "completed": [
     {
       "id": 1,
@@ -85,7 +88,7 @@
   ],
   "parity_tracker": {
     "loop": 1,
-    "next_item": 7,
+    "next_item": 9,
     "fully_verified": 0,
     "items": [
       {
@@ -141,13 +144,25 @@
         "id": 7,
         "name": "Independent model-driven planning",
         "state": "blocked_runtime",
-        "attempts": []
+        "attempts": [],
+        "investigations": [
+          {
+            "route": "Existing cloud/SSH connector discovery",
+            "outcome": "No matching connector found; no credential or infrastructure change"
+          }
+        ]
       },
       {
         "id": 8,
         "name": "Direct tool invocation",
         "state": "blocked_transport",
-        "attempts": []
+        "attempts": [],
+        "investigations": [
+          {
+            "route": "Existing ChatGPT tool bridge",
+            "outcome": "Host-mediated only; authenticated external runtime transport unavailable"
+          }
+        ]
       },
       {
         "id": 9,
