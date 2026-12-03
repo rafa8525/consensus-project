@@ -1,0 +1,8 @@
+{
+  "authorization": "2026-12-02 user approved additional coordinator experiment",
+  "limit": 1,
+  "status": "reserved",
+  "owner": "foreground",
+  "scope": "Private local host-model-driven read-only coordinator, original gateway integration, synthetic evaluation, no external deployment or paid calls",
+  "previous_ledger_sha": "e0fe9f50638db5ad12015a78cdd9dafa6e9f5a15"
+}
