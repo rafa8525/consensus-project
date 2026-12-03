@@ -9,7 +9,9 @@
     "loop": 2,
     "items": [
       7
-    ]
+    ],
+    "workflow_commit": "3e5007ffe711417395e48cc9af443a5eaa278768",
+    "workflow_run": 47059003270
   },
   "completed": [
     {
@@ -180,7 +182,7 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "actual_inference_verified_plan_failed",
+        "state": "constrained_inference_running",
         "attempts": [
           7,
           8
@@ -195,7 +197,7 @@
       {
         "id": 8,
         "name": "Direct tool invocation",
-        "state": "blocked_transport",
+        "state": "existing_readonly_adapter_located_unverified",
         "attempts": [],
         "investigations": [
           {
@@ -205,6 +207,15 @@
           {
             "route": "Current OpenAI custom MCP eligibility and MCP authorization specification",
             "outcome": "Plus custom server access not documented; external provider credentials cannot be assumed transferable. Existing host-local authenticated transport remains preferred."
+          },
+          {
+            "route": "Original v1.1-dev connector source inspection",
+            "outcome": "28 matching files; gmail_utils.py and calendar_utils.py declare Gmail and Calendar readonly scopes, token persistence tests exist. Old refresh guards request broader permissions and excluded. Actual host token validity and direct execution not verified.",
+            "source_blobs": {
+              "gmail": "d0504b3f7eb4a176ba6449f04eda0b9b2b093fa8",
+              "calendar": "737c0c778381d8f4b49639dce1fe5f0f365447b7",
+              "token_tests": "e2b55cd85821feeeb56bc6d33b34fd79a4f0e737"
+            }
           }
         ]
       },
