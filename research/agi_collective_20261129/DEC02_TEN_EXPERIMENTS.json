@@ -1,9 +1,12 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 6,
+  "remaining": 5,
   "scheduler_enabled": false,
-  "active": null,
+  "active": {
+    "id": 5,
+    "scope": "Parity items 5 and 6: isolated role delegation and persistent peer communication using canonical registry, no live agents"
+  },
   "completed": [
     {
       "id": 1,
