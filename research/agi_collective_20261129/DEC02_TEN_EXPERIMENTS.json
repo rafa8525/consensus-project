@@ -10,7 +10,9 @@
     "items": [
       7,
       8
-    ]
+    ],
+    "workflow_commit": "74aeb68c4bc9ddf96249ed8a88bcecb25dfbf6d9",
+    "workflow_run": 47042921650
   },
   "completed": [
     {
@@ -162,8 +164,10 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "blocked_runtime",
-        "attempts": [],
+        "state": "inference_submitted_unverified",
+        "attempts": [
+          7
+        ],
         "investigations": [
           {
             "route": "Existing cloud/SSH connector discovery",
@@ -180,6 +184,10 @@
           {
             "route": "Existing ChatGPT tool bridge",
             "outcome": "Host-mediated only; authenticated external runtime transport unavailable"
+          },
+          {
+            "route": "Current OpenAI custom MCP eligibility and MCP authorization specification",
+            "outcome": "Plus custom server access not documented; external provider credentials cannot be assumed transferable. Existing host-local authenticated transport remains preferred."
           }
         ]
       },
