@@ -9,7 +9,9 @@
     "items": [
       7
     ],
-    "scope": "One final standard public runner: frozen Qwen hidden-state embeddings and supervised prototype classifier, fixed synthetic training and holdout data; no live tools or credentials"
+    "scope": "One final standard public runner: frozen Qwen hidden-state embeddings and supervised prototype classifier, fixed synthetic training and holdout data; no live tools or credentials",
+    "workflow_commit": "debd071c4135a61705661659cf14a9e6b0942c6f",
+    "workflow_run": 47061381872
   },
   "completed": [
     {
@@ -213,7 +215,7 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "embedding_classifier_reserved",
+        "state": "embedding_classifier_submitted",
         "attempts": [
           7,
           8,
@@ -257,6 +259,10 @@
           {
             "route": "Google official OAuth desktop and web server documentation",
             "outcome": "Use existing host-local credential with verified granted read-only scopes; no token transfer, no public runner access. Host execution still unavailable."
+          },
+          {
+            "route": "Official Google OAuth authorization and installed application docs",
+            "outcome": "Verify actual granted scopes on existing host, keep token local, allow only explicit read methods. Host execution access unresolved; no credentials accessed or copied."
           }
         ]
       },
