@@ -61,7 +61,9 @@
     },
     {
       "id": "DEC01-EXPERIMENT-4",
-      "status": "unreserved_pending_exclusive_ownership_and_cost_verification"
+      "owner": "foreground",
+      "scope": "Execute exact original standalone source privately using stdlib; no workflow dispatch or paid inference",
+      "status": "reserved"
     },
     {
       "id": "DEC01-EXPERIMENT-5",
@@ -94,5 +96,9 @@
     46740016292,
     46740551125
   ],
-  "active_reservation": null
+  "active_reservation": {
+    "id": "DEC01-EXPERIMENT-4",
+    "owner": "foreground",
+    "scope": "Execute exact original standalone source privately using stdlib; no workflow dispatch or paid inference"
+  }
 }
