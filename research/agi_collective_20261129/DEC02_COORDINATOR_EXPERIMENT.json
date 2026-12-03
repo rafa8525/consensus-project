@@ -1,8 +1,31 @@
 {
   "authorization": "2026-12-02 user approved additional coordinator experiment",
   "limit": 1,
-  "status": "reserved",
+  "status": "completed_partial",
   "owner": "foreground",
   "scope": "Private local host-model-driven read-only coordinator, original gateway integration, synthetic evaluation, no external deployment or paid calls",
-  "previous_ledger_sha": "e0fe9f50638db5ad12015a78cdd9dafa6e9f5a15"
+  "previous_ledger_sha": "e0fe9f50638db5ad12015a78cdd9dafa6e9f5a15",
+  "evidence": {
+    "original_gateway_regression_tests_passed": 10,
+    "coordinator_tests_passed": 14,
+    "tests_failed": 0,
+    "sqlite_resource_warnings": 0,
+    "source_commit": "455cc08d1ac37a10d154ac24459a4a42da0e1a15",
+    "test_commit": "e71ef3940886c458a5aca732899e5b64da5ef623",
+    "source_blob": "4454a5d741ab81719a341f8785ec23fad0635f1b",
+    "test_blob": "0c5c78f190778abc7c82707fa227d5223f8a0b2f",
+    "exact_source_readback_verified": true,
+    "host_mediated_calendar_gmail_aggregate_execution": true,
+    "worker_tasks_completed": 3,
+    "procedure_verified": true,
+    "full_objective_verified": false,
+    "direct_tool_invocation": false,
+    "independent_model_runtime": false,
+    "paid_calls": 0,
+    "production_changes": 0,
+    "personal_records_published": false,
+    "archive_sha256": "5710b1dc0e375d423ce33f3f0d0405a8cb914631bdb1f58178a0dc648715e5b5"
+  },
+  "limitations": "Host supplies plans, permission scope, connector calls and aggregate attestations. Existing supported objectives only; not arbitrary autonomous reasoning. No locally installed language model or model weights; DNS unavailable. No provider-signed receipt or full personal-assistant outcome. Full operational acceptance and OpenClaw parity not achieved.",
+  "remaining": 0
 }
