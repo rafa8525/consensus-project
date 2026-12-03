@@ -1,9 +1,12 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 7,
+  "remaining": 6,
   "scheduler_enabled": false,
-  "active": null,
+  "active": {
+    "id": 4,
+    "scope": "Parity item 1/2: isolated durable coordinator job spool, crash/restart and concurrent synthetic workers; no deployment or live tools"
+  },
   "completed": [
     {
       "id": 1,
