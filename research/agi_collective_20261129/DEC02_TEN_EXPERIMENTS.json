@@ -243,7 +243,7 @@
       {
         "id": 8,
         "name": "Direct tool invocation",
-        "state": "existing_readonly_adapter_located_unverified",
+        "state": "outbound_bridge_verified_in_source_inbound_access_blocked",
         "attempts": [],
         "investigations": [
           {
@@ -274,6 +274,15 @@
           {
             "route": "Official Google OAuth authorization and installed application docs",
             "outcome": "Verify actual granted scopes on existing host, keep token local, allow only explicit read methods. Host execution access unresolved; no credentials accessed or copied."
+          },
+          {
+            "route": "Existing PythonAnywhere bridge and published health snapshot",
+            "source_blob": "d3d179c13e52830385e66c6f13a9246b8321cd3c",
+            "snapshot_blob": "bc1adea7ba52b3eda973b11684ae409f0d3ad63b",
+            "snapshot_time": "2026-12-03T07:05:56.237446+00:00",
+            "origin_reachable": true,
+            "schedule_available": true,
+            "outcome": "Outbound health publisher only; no inbound authenticated AGI job interface. Snapshot is historical host-reported evidence, not direct tool execution. No matching host execution connector discovered."
           }
         ]
       },
@@ -337,6 +346,11 @@
       "No direct authenticated host execution."
     ],
     "next": "Resolve full-suite failures or document legitimate test migration; establish host-local readonly execution path before more model-only runs; independent holdout and least privilege acceptance.",
-    "fully_verified": 0
+    "fully_verified": 0,
+    "followup": {
+      "local_regression_result_previously_reported": "70/70 applicable, 8/8 historical; independent review pending; not re-executed in this connectivity investigation",
+      "host_diagnostic_attempt": "Container transport error; no network, credential or host status conclusion inferred",
+      "additional_experiments_consumed_this_investigation": 0
+    }
   }
 }
