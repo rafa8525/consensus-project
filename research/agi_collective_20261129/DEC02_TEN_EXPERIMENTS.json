@@ -283,6 +283,29 @@
             "origin_reachable": true,
             "schedule_available": true,
             "outcome": "Outbound health publisher only; no inbound authenticated AGI job interface. Snapshot is historical host-reported evidence, not direct tool execution. No matching host execution connector discovered."
+          },
+          {
+            "route": "ARCD-01 collective execution feasibility and alternative connectivity review",
+            "registry_roles": 55,
+            "independent_workers_executed": 0,
+            "independent_reports": 0,
+            "debates": 0,
+            "votes": 0,
+            "notion_entitlement": "Prior attempt denied; not retried",
+            "source_blobs": {
+              "standalone": "549ffa3d79f3713bdf1f3eeceb309c30a8eded79",
+              "gateway": "e8a08ce3d1abdada61b41a1241eaad4aa537c65b",
+              "coordinator": "4454a5d741ab81719a341f8785ec23fad0635f1b"
+            },
+            "finding": "Existing standalone adapter explicitly rejects non-fixture transport. Host-local authorized execution is the preferred conditional route; alternatives existing PythonAnywhere authenticated console API and GCP IAP SSH. No live host access verified.",
+            "local_preflight_tests": {
+              "passed": 4,
+              "total": 4,
+              "network_calls": 0,
+              "scope": "Inventory only, not gateway regression or acceptance"
+            },
+            "documentation_sites": 15,
+            "experiment_consumed": 0
           }
         ]
       },
