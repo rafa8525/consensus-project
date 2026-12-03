@@ -1,9 +1,16 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 1,
+  "remaining": 0,
   "scheduler_enabled": false,
-  "active": null,
+  "active": {
+    "id": 10,
+    "loop": 2,
+    "items": [
+      7
+    ],
+    "scope": "One final standard public runner: frozen Qwen hidden-state embeddings and supervised prototype classifier, fixed synthetic training and holdout data; no live tools or credentials"
+  },
   "completed": [
     {
       "id": 1,
@@ -206,11 +213,12 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "calibrated_acceptance_failed",
+        "state": "embedding_classifier_reserved",
         "attempts": [
           7,
           8,
-          9
+          9,
+          10
         ],
         "investigations": [
           {
