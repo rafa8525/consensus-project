@@ -1,4 +1,4 @@
-name: AGI loop 2 model-generated plan acceptance
+name: AGI loop 2 constrained model selection acceptance
 on:
   push:
     branches:
