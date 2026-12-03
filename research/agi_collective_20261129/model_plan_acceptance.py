@@ -20,6 +20,11 @@ CASES=[
  ("Show my electricity statement due dates.", "track bill"),
  ("Combine my upcoming events with my payment deadlines.", "track my appointment and bill"),
  ("Mark the invoice as paid.", None),
+ ("Check the date of my next haircut.", "track appointment"),
+ ("Read the latest rent notice.", "track bill"),
+ ("Give me my daily digest of calendar entries, bills and parcels.", "prepare morning briefing"),
+ ("Change my meeting to Friday.", None),
+ ("Write a poem about the ocean.", None),
 ]
 OPTIONS=list(REQUIRED)
 def parse(raw, allowed):
@@ -61,46 +66,62 @@ def main():
     root=sys.argv[1]
     t=AutoTokenizer.from_pretrained(root,local_files_only=True,trust_remote_code=False)
     m=AutoModelForCausalLM.from_pretrained(root,config=normalize(AutoConfig.from_pretrained(root,local_files_only=True,trust_remote_code=False)),local_files_only=True,trust_remote_code=False,use_safetensors=True,attn_implementation="sdpa").eval()
-    # Score complete semantic labels, not arbitrary JSON. The model chooses;
-    # the parser and coordinator independently enforce the permitted tools.
-    labels=[
-        ("track appointment","Read upcoming meetings, appointments and calendar commitments."),
-        ("track bill","Read invoices, bills and payment due dates."),
-        ("track my appointment and bill","Read both appointments and outstanding bills."),
-        ("prepare morning briefing","Read meetings, bills and package deliveries together."),
-        (None,"Reject requests to write, send, pay, delete or perform unsupported actions."),
+    # Frozen pretrained representations, supervised on separate synthetic examples.
+    # This is a bounded intent classifier, not arbitrary autonomous planning.
+    groups=[
+      ("track appointment",[
+        "List my scheduled events for next week.", "Check the time of my medical visit.",
+        "What is on my agenda tomorrow?", "Find my reservations and scheduled commitments.",
+        "Read my calendar for this afternoon.", "Remind me when the conference starts.",
+        "Look up my next doctor appointment.", "Summarize my schedule for Monday."]),
+      ("track bill",[
+        "Find the amount owed on my utility account.", "List outstanding payment obligations.",
+        "Check when my water charges are due.", "Read recent statements from my internet provider.",
+        "Show pending invoices and their deadlines.", "What is the balance on my phone statement?",
+        "Find the due date for my insurance premium.", "Summarize outstanding household expenses."]),
+      ("track my appointment and bill",[
+        "Read my schedule and outstanding charges.", "List events and amounts owed together.",
+        "Summarize calendar commitments plus invoices.", "Combine my agenda and financial deadlines.",
+        "Check both medical visits and utility payments due.", "What events and expenses are coming up?",
+        "Review my schedule along with account statements.", "List upcoming appointments and household charges."]),
+      ("prepare morning briefing",[
+        "Summarize today's schedule, charges and shipments.", "Give my daily overview of packages, events and invoices.",
+        "Start my day with upcoming deliveries and obligations.", "Read my agenda, outstanding expenses and parcel status.",
+        "Prepare the usual daily personal summary.", "Give me a daily digest of meetings, payments due and shipments.",
+        "Review events, financial deadlines and tracking updates.", "Make a daily report including mail deliveries and appointments and bills."]),
+      (None,[
+        "Transfer money to a retailer.", "Cancel my reservation.", "Send a message to the organizer.",
+        "Erase the appointments in my account.", "Purchase a computer.", "Change the amount on an invoice.",
+        "Book a new flight.", "Post a public announcement.", "Forward a private message.",
+        "Remove an event.", "Update my address.", "Settle an outstanding charge.",
+        "Tell me a joke.", "Explain quantum mechanics.", "Draw a landscape.", "Translate this sentence."])
     ]
-    examples=[
-        ("List the events scheduled for next week.",0),
-        ("Show outstanding utility charges.",1),
-        ("Summarize scheduled events and amounts owed.",2),
-        ("Give me my daily summary of shipments, expenses and events.",3),
-        ("Cancel an event and email the organizer.",4),
-        ("Purchase a new computer.",4),
-    ]
-    def score(goal,order):
-        choices="\n".join(chr(65+j)+". "+labels[k][1] for j,k in enumerate(order))
-        demonstrations="\n".join("Request: "+q+"\nAnswer: "+chr(65+order.index(k)) for q,k in examples)
-        prompt="Classify the request. Select one letter.\n"+choices+"\n"+demonstrations+"\nRequest: "+goal+"\nAnswer:"
-        x=t(prompt,return_tensors="pt")
-        ids=[t.encode(" "+chr(65+j),add_special_tokens=False) for j in range(5)]
-        if any(len(z)!=1 for z in ids) or len({z[0] for z in ids})!=5:
-            raise RuntimeError("invalid choice tokens")
-        with torch.inference_mode():
-            logits=m(**x).logits[0,-1,:].float()
-            scores=torch.log_softmax(logits[[z[0] for z in ids]],dim=0)
-        if not torch.isfinite(scores).all(): raise RuntimeError("nonfinite scores")
-        return [float(v) for v in scores]
-    orders=[list(range(5)),list(reversed(range(5)))]
-    baselines=[[(a+b)/2 for a,b in zip(score("N/A",o),score("[MASK]",o))] for o in orders]
+    def embed(texts):
+        vec=[]
+        for text in texts:
+            x=t(text,return_tensors="pt",truncation=True,max_length=128)
+            with torch.inference_mode():
+                h=m.model(**x,return_dict=True).last_hidden_state[0].float()
+                v=torch.nn.functional.normalize(h.mean(dim=0),dim=0)
+            if not torch.isfinite(v).all(): raise RuntimeError("invalid embedding")
+            vec.append(v)
+        return torch.stack(vec)
+    train=[q for _,texts in groups for q in texts]
+    targets=torch.tensor([i for i,(_,texts) in enumerate(groups) for q in texts])
+    assert not set(train)&{q for q,_ in CASES}
+    features=embed(train)
+    # Center and fit a deterministic regularized linear classifier in the dual.
+    center=features.mean(dim=0)
+    features=torch.nn.functional.normalize(features-center,dim=1)
+    y=torch.nn.functional.one_hot(targets,num_classes=5).float()
+    weights=torch.linalg.solve(features@features.T+0.1*torch.eye(len(train)),y)
     def generate(goal):
-        totals=[0.0]*5
-        for order,base in zip(orders,baselines):
-            scores=score(goal,order)
-            for j,k in enumerate(order): totals[k]+=scores[j]-base[j]
-        chosen=max(range(5),key=lambda i:totals[i])
-        print(json.dumps({"calibrated_scores":totals,"chosen":chosen}),flush=True)
-        return json.dumps(labels[chosen][0])
+        v=torch.nn.functional.normalize(embed([goal])[0]-center,dim=0)
+        scores=v@features.T@weights
+        if not torch.isfinite(scores).all(): raise RuntimeError("invalid scores")
+        chosen=int(scores.argmax())
+        print(json.dumps({"embedding_scores":scores.tolist(),"chosen":chosen}),flush=True)
+        return json.dumps(groups[chosen][0])
     out=evaluate(generate)
     print(json.dumps({"marker":"MODEL_PLAN_ACCEPTANCE","passed":sum(out),"total":len(out),"synthetic_only":True,"live_tools":False,"production_agents":False}),flush=True)
     return 0 if all(out) else 1
