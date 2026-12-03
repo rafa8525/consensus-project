@@ -1,0 +1,11 @@
+{
+  "authorization": "Ten bounded zero-cost experiments approved by user December 2",
+  "limit": 10,
+  "remaining": 9,
+  "scheduler_enabled": false,
+  "active": {
+    "id": 1,
+    "scope": "Local isolated Master Control Loop integration; no production subsystem invocation"
+  },
+  "completed": []
+}
