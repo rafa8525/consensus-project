@@ -3,10 +3,7 @@
   "limit": 10,
   "remaining": 5,
   "scheduler_enabled": false,
-  "active": {
-    "id": 5,
-    "scope": "Parity items 5 and 6: isolated role delegation and persistent peer communication using canonical registry, no live agents"
-  },
+  "active": null,
   "completed": [
     {
       "id": 1,
@@ -66,11 +63,29 @@
       "limitations": "Synthetic read-only jobs; trusted callbacks and receipt writers; 30-second lease no renewal; no independent deployed runtime, model or live connector. Crash after inner commit recovered. No claim of parity.",
       "paid_calls": 0,
       "production_changes": 0
+    },
+    {
+      "id": 5,
+      "status": "completed_partial",
+      "loop": 1,
+      "items": [
+        5,
+        6
+      ],
+      "tests_passed": 55,
+      "new_tests": 7,
+      "role_ids": 55,
+      "peer_acknowledgements": 55,
+      "worker_threads": 4,
+      "archive_sha256": "c105d8728a6e069317cb6d51409666757b1e55c35ab6668a7264d8dee216d29e",
+      "limitations": "Deterministic fixture review and fixed specialist assignment with round-robin remaining reviewers. No model reasoning, authenticated messaging or production deployment. Coordinator and review invoked sequentially in integration test, not automatically wired in production.",
+      "paid_calls": 0,
+      "production_changes": 0
     }
   ],
   "parity_tracker": {
     "loop": 1,
-    "next_item": 5,
+    "next_item": 7,
     "fully_verified": 0,
     "items": [
       {
@@ -109,14 +124,18 @@
       {
         "id": 5,
         "name": "Automatic task delegation",
-        "state": "pending",
-        "attempts": []
+        "state": "offline_verified",
+        "attempts": [
+          5
+        ]
       },
       {
         "id": 6,
         "name": "Inter-agent communication",
-        "state": "pending",
-        "attempts": []
+        "state": "offline_verified",
+        "attempts": [
+          5
+        ]
       },
       {
         "id": 7,
