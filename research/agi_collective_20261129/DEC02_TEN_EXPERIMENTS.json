@@ -9,7 +9,9 @@
     "items": [
       7
     ],
-    "scope": "One standard public runner with calibrated few-shot candidate scoring; original regression checks retained; no live tools, credentials or production"
+    "scope": "One standard public runner with calibrated few-shot candidate scoring; original regression checks retained; no live tools, credentials or production",
+    "workflow_commit": "6846034f7374b1317cdd06f60b91057def56b58f",
+    "workflow_run": 47060787157
   },
   "completed": [
     {
@@ -197,7 +199,7 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "calibration_repair_active",
+        "state": "calibrated_inference_submitted",
         "attempts": [
           7,
           8,
