@@ -21,4 +21,6 @@ def run_cycle(path, *, occurrence, plan, allowed, now, readers):
                 c.fail(request)
                 continue
             c.accept(request, value)
+        if c.next() is None:
+            return c.finish()
         raise RuntimeError('cycle budget exhausted')
