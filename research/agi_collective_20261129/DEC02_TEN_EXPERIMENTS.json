@@ -1,11 +1,20 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 9,
+  "remaining": 8,
   "scheduler_enabled": false,
   "active": {
-    "id": 1,
-    "scope": "Local isolated Master Control Loop integration; no production subsystem invocation"
+    "id": 2,
+    "scope": "Fail-closed operational acceptance and bounded runtime preflight; private local tests only"
   },
-  "completed": []
+  "completed": [
+    {
+      "id": 1,
+      "status": "completed_partial",
+      "tests_rerun_passed": 35,
+      "production_subsystems_disabled": true,
+      "independent_model": false,
+      "direct_tools": false
+    }
+  ]
 }
