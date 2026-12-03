@@ -1,4 +1,4 @@
-name: AGI loop 2 constrained model selection acceptance
+name: AGI loop 2 calibrated model selection acceptance
 on:
   push:
     branches:
