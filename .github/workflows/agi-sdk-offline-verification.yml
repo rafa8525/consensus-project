@@ -1,4 +1,4 @@
-name: AGI loop 2 calibrated model selection acceptance
+name: AGI loop 2 semantic representation acceptance
 on:
   push:
     branches:
