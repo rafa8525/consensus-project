@@ -84,7 +84,29 @@
       "id": "DEC01-EXPERIMENT-5",
       "owner": "foreground",
       "scope": "Private local original gateway source integrity and end-to-end execution; existing ChatGPT read-only connector handoff if policy verified; no paid inference, CI, deployment, new credentials or production activation",
-      "status": "reserved"
+      "status": "completed_partial",
+      "evidence": {
+        "source_commit": "2a3ead13404b753e3472209644853fd6e598020d",
+        "source_blob_hashes_verified": 7,
+        "actual_integrated_tests_passed": 10,
+        "actual_integrated_tests_failed": 0,
+        "sqlite_resource_warnings": 0,
+        "original_standalone_execution": true,
+        "host_mediated_actual_connector_aggregate_handoff": true,
+        "notion_context_retrieved": true,
+        "procedure_verified": true,
+        "full_briefing_verified": false,
+        "underlying_obligations_confirmed": false,
+        "direct_gateway_connector": false,
+        "independent_model_reasoning": false,
+        "replay_verified": true,
+        "paid_api_calls": 0,
+        "workflow_dispatches": 0,
+        "external_writes_by_gateway": 0,
+        "personal_records_published": false,
+        "acceptance_archive_sha256": "0f70f96dae6b0c081743e48338f881672562b84bdaeb4f37e998354f2827f02b"
+      },
+      "limitations": "Actual integrated stdlib gateway acceptance with synthetic inputs, then actual read-only aggregate handoff manually orchestrated by ChatGPT. Policy caller-attested from user directive and roadmap, Notion context separate. No autonomous connector invocation, independent model-driven runtime or full briefing. Reproducible test archive and command output retained as conversation artifacts. OpenClaw parity and full operational acceptance not achieved."
     }
   ],
   "policy": "Five additional experiments authorized after run 46740551125 was initiated. Prior authorization runs excluded. Keep execution disabled until exclusive ownership, all attempts and zero incremental cost are established. No personal data, production changes or live activation.",
@@ -104,7 +126,7 @@
     "source": "GitHub branch workflow history and conversation authorization order",
     "completed_prior_runs": 3,
     "new_workflow_runs_observed": 0,
-    "remaining_provisional": 1,
+    "remaining_provisional": 0,
     "scope": "GitHub branch workflow runs only; other experiment attempts and concurrent work not independently established",
     "foreground_check": "Scheduled monitoring finished; 48 branch workflow runs, no new runs after baseline; post-baseline commits reviewed; one recorded experiment completed. Private local stdlib execution requires no paid service."
   },
@@ -113,9 +135,5 @@
     46740016292,
     46740551125
   ],
-  "active_reservation": {
-    "id": "DEC01-EXPERIMENT-5",
-    "owner": "foreground",
-    "scope": "Private local original gateway source integrity and end-to-end execution; existing ChatGPT read-only connector handoff if policy verified; no paid inference, CI, deployment, new credentials or production activation"
-  }
+  "active_reservation": null
 }
