@@ -24,4 +24,15 @@ class Tests(unittest.TestCase):
   with self.assertRaises(PermissionError):self.run_job({})
  def test_invalid_receipt(self):
   with self.assertRaises(ValueError):self.run_job({'calendar':lambda:dict(count=-1,more=False,observed=NOW,mode='synthetic')})
+ def test_all_three_sources_retry_once(self):
+  plan={'objective':'prepare morning briefing','tools':['calendar','bills','packages']}
+  calls={k:0 for k in plan['tools']}
+  def reader(k):
+   def read():
+    calls[k]+=1
+    if calls[k]==1:raise TransientReadError()
+    return receipt()
+   return read
+  out=run_cycle(self.tmp.name,occurrence='three',plan=plan,allowed=plan['tools'],now=NOW,readers={k:reader(k) for k in calls})
+  self.assertTrue(out['procedure_verified']);self.assertEqual(list(calls.values()),[2,2,2])
 if __name__=='__main__':unittest.main(verbosity=2)
