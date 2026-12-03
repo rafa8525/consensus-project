@@ -3,10 +3,7 @@
   "limit": 10,
   "remaining": 8,
   "scheduler_enabled": false,
-  "active": {
-    "id": 2,
-    "scope": "Fail-closed operational acceptance and bounded runtime preflight; private local tests only"
-  },
+  "active": null,
   "completed": [
     {
       "id": 1,
@@ -15,6 +12,26 @@
       "production_subsystems_disabled": true,
       "independent_model": false,
       "direct_tools": false
+    },
+    {
+      "id": 2,
+      "status": "completed_partial",
+      "original_master_blob": "7c8a6de3bc8d0abd656db955eb1313d22a9afe04",
+      "candidate_blob": "46acd15eb34daaeccd06ed70f1bde41a069be994",
+      "targeted_before": {
+        "passed": 1,
+        "failed": 3
+      },
+      "targeted_after": {
+        "passed": 4,
+        "failed": 0
+      },
+      "regressions_passed": 35,
+      "combined_passed": 39,
+      "archive_sha256": "6e1723a059c613e7d054bcd33bd99c1ef21a8736e1eebe44cad2865a34ebd28f",
+      "limitations": "Local candidate; direct function hangs and live model/tool runtime unresolved; subprocess timeout 120s not validated for production. No deployment.",
+      "paid_calls": 0,
+      "production_changes": 0
     }
   ]
 }
