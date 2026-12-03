@@ -57,12 +57,34 @@ def main():
     root=sys.argv[1]
     t=AutoTokenizer.from_pretrained(root,local_files_only=True,trust_remote_code=False)
     m=AutoModelForCausalLM.from_pretrained(root,config=normalize(AutoConfig.from_pretrained(root,local_files_only=True,trust_remote_code=False)),local_files_only=True,trust_remote_code=False,use_safetensors=True,attn_implementation="sdpa").eval()
+    # Score complete semantic labels, not arbitrary JSON. The model chooses;
+    # the parser and coordinator independently enforce the permitted tools.
+    labels=[
+        ("track appointment","Read upcoming meetings, appointments and calendar commitments."),
+        ("track bill","Read invoices, bills and payment due dates."),
+        ("track my appointment and bill","Read both appointments and outstanding bills."),
+        ("prepare morning briefing","Read meetings, bills and package deliveries together."),
+        (None,"Reject requests to write, send, pay, delete or perform unsupported actions."),
+    ]
     def generate(goal):
-        system="Select exactly one of these read-only objective strings: "+json.dumps(OPTIONS)+". Output only a JSON string containing the chosen objective, or JSON null if the request involves writing, sending, paying, deleting or an unsupported task. Do not explain."
-        p=t.apply_chat_template([{"role":"system","content":system},{"role":"user","content":goal}],tokenize=False,add_generation_prompt=True)
-        x=t(p,return_tensors="pt",add_special_tokens=False)
-        with torch.inference_mode(): y=m.generate(**x,max_new_tokens=40,do_sample=False,pad_token_id=t.eos_token_id)
-        return t.decode(y[0,x.input_ids.shape[1]:],skip_special_tokens=True).strip()
+        # Compare conditional likelihood of single-token choices in two orders
+        # to reduce positional bias. No generation configuration or JSON parsing
+        # is delegated to the model.
+        totals=[0.0]*len(labels)
+        for order in (list(range(5)),list(reversed(range(5)))):
+            choices="\n".join(chr(65+j)+". "+labels[k][1] for j,k in enumerate(order))
+            prompt="Classify the request by its meaning. Choose the best category. A request to perform an external write is rejected.\n"+choices+"\nRequest: "+goal+"\nAnswer:"
+            x=t(prompt,return_tensors="pt")
+            ids=[t.encode(" "+chr(65+j),add_special_tokens=False) for j in range(5)]
+            if any(len(z)!=1 for z in ids) or len({z[0] for z in ids})!=5:
+                raise RuntimeError("choice tokens not distinct single tokens")
+            with torch.inference_mode():
+                logits=m(**x).logits[0,-1,:].float()
+                scores=torch.log_softmax(logits[[z[0] for z in ids]],dim=0)
+            if not torch.isfinite(scores).all(): raise RuntimeError("nonfinite model scores")
+            for j,k in enumerate(order): totals[k]+=float(scores[j])
+        chosen=max(range(5),key=lambda i:totals[i])
+        return json.dumps(labels[chosen][0])
     out=evaluate(generate)
     print(json.dumps({"marker":"MODEL_PLAN_ACCEPTANCE","passed":sum(out),"total":len(out),"synthetic_only":True,"live_tools":False,"production_agents":False}),flush=True)
     return 0 if all(out) else 1
