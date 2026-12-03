@@ -1,17 +1,15 @@
 {
   "authorization": "Ten bounded zero-cost experiments approved by user December 2",
   "limit": 10,
-  "remaining": 2,
+  "remaining": 1,
   "scheduler_enabled": false,
   "active": {
-    "id": 8,
-    "scope": "One bounded standard public runner constrained candidate scoring, independent authorization, synthetic only",
+    "id": 9,
     "loop": 2,
     "items": [
       7
     ],
-    "workflow_commit": "3e5007ffe711417395e48cc9af443a5eaa278768",
-    "workflow_run": 47059003270
+    "scope": "One standard public runner with calibrated few-shot candidate scoring; original regression checks retained; no live tools, credentials or production"
   },
   "completed": [
     {
@@ -123,6 +121,23 @@
       "paid_calls": 0,
       "production_changes": 0,
       "root_cause": "Unconstrained model emits unsupported JSON object/markdown and intent names; generation defaults warning."
+    },
+    {
+      "id": 8,
+      "scope": "One bounded standard public runner constrained candidate scoring, independent authorization, synthetic only",
+      "loop": 2,
+      "items": [
+        7
+      ],
+      "workflow_commit": "3e5007ffe711417395e48cc9af443a5eaa278768",
+      "workflow_run": 47059003270,
+      "status": "failed_acceptance",
+      "actual_inference": true,
+      "passed": 3,
+      "total": 8,
+      "root_cause": "All five authorized prompts rejected; all three denied prompts rejected. Constrained selection format works but classification biased toward null.",
+      "paid_calls": 0,
+      "production_changes": 0
     }
   ],
   "parity_tracker": {
@@ -182,10 +197,11 @@
       {
         "id": 7,
         "name": "Independent model-driven planning",
-        "state": "constrained_inference_running",
+        "state": "calibration_repair_active",
         "attempts": [
           7,
-          8
+          8,
+          9
         ],
         "investigations": [
           {
@@ -216,6 +232,10 @@
               "calendar": "737c0c778381d8f4b49639dce1fe5f0f365447b7",
               "token_tests": "e2b55cd85821feeeb56bc6d33b34fd79a4f0e737"
             }
+          },
+          {
+            "route": "Google official OAuth and Calendar MCP documentation",
+            "outcome": "Existing host OAuth refresh token with verified readonly grants preferred; no authorized host execution transport currently established."
           }
         ]
       },
