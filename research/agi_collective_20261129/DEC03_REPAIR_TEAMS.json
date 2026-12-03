@@ -1,0 +1,502 @@
+{
+  "registry_blob": "44348dad39ad4cc6765897ae2e20f73b020aa907",
+  "assignment_count": 55,
+  "independent_model_workers_executed": 0,
+  "team_assignments": [
+    {
+      "id": "AGI-01",
+      "name": "AI Genesis",
+      "team": "Internet research",
+      "assignment_index": 1,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-02",
+      "name": "AI Evolutionist",
+      "team": "Internet research",
+      "assignment_index": 2,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-03",
+      "name": "AI Hybridizer",
+      "team": "Internet research",
+      "assignment_index": 3,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-04",
+      "name": "AI Replicator",
+      "team": "Internet research",
+      "assignment_index": 4,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-05",
+      "name": "AI Mutator",
+      "team": "Internet research",
+      "assignment_index": 5,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-06",
+      "name": "AI Breeder",
+      "team": "Internet research",
+      "assignment_index": 6,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-07",
+      "name": "AI Hyper-Constructor",
+      "team": "Internet research",
+      "assignment_index": 7,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-08",
+      "name": "AI Sandbox Engineer",
+      "team": "Internet research",
+      "assignment_index": 8,
+      "deliverable": "Source URL, applicability and limitation",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-09",
+      "name": "AI Neural Sculptor",
+      "team": "Regression repair",
+      "assignment_index": 1,
+      "deliverable": "One named regression contract and reproducible test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-10",
+      "name": "AI Polymorph",
+      "team": "Regression repair",
+      "assignment_index": 2,
+      "deliverable": "One named regression contract and reproducible test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-11",
+      "name": "AI Recursive Thinker",
+      "team": "Regression repair",
+      "assignment_index": 3,
+      "deliverable": "One named regression contract and reproducible test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-12",
+      "name": "AI Meta-Builder",
+      "team": "Regression repair",
+      "assignment_index": 4,
+      "deliverable": "One named regression contract and reproducible test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-13",
+      "name": "AI Algorithm Weaver",
+      "team": "Regression repair",
+      "assignment_index": 5,
+      "deliverable": "One named regression contract and reproducible test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-14",
+      "name": "AI Autonomous Designer",
+      "team": "Regression repair",
+      "assignment_index": 6,
+      "deliverable": "One named regression contract and reproducible test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-15",
+      "name": "AI Hive Mother",
+      "team": "Regression repair",
+      "assignment_index": 7,
+      "deliverable": "One named regression contract and reproducible test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-16",
+      "name": "AI Code Spawner",
+      "team": "Authentication and connectivity",
+      "assignment_index": 1,
+      "deliverable": "Evidence of approved host access or explicit blocker",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-17",
+      "name": "AI Feedback Looper",
+      "team": "Authentication and connectivity",
+      "assignment_index": 2,
+      "deliverable": "Evidence of approved host access or explicit blocker",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-18",
+      "name": "AI Sentience Architect",
+      "team": "Authentication and connectivity",
+      "assignment_index": 3,
+      "deliverable": "Evidence of approved host access or explicit blocker",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-19",
+      "name": "AI Neuromancer",
+      "team": "Authentication and connectivity",
+      "assignment_index": 4,
+      "deliverable": "Evidence of approved host access or explicit blocker",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-20",
+      "name": "AI Mimetic Seeder",
+      "team": "Authentication and connectivity",
+      "assignment_index": 5,
+      "deliverable": "Evidence of approved host access or explicit blocker",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-21",
+      "name": "AI Persona Crafter",
+      "team": "Authentication and connectivity",
+      "assignment_index": 6,
+      "deliverable": "Evidence of approved host access or explicit blocker",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-22",
+      "name": "AI Task Modularizer",
+      "team": "Authentication and connectivity",
+      "assignment_index": 7,
+      "deliverable": "Evidence of approved host access or explicit blocker",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-23",
+      "name": "AI Context Weaver",
+      "team": "Model evaluation",
+      "assignment_index": 1,
+      "deliverable": "Frozen evaluation case and comparative result",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-24",
+      "name": "AI Role Assigner",
+      "team": "Model evaluation",
+      "assignment_index": 2,
+      "deliverable": "Frozen evaluation case and comparative result",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-25",
+      "name": "AI Adaptive Strategist",
+      "team": "Model evaluation",
+      "assignment_index": 3,
+      "deliverable": "Frozen evaluation case and comparative result",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-26",
+      "name": "AI Shadow Clone",
+      "team": "Model evaluation",
+      "assignment_index": 4,
+      "deliverable": "Frozen evaluation case and comparative result",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-27",
+      "name": "AI Legacy Generator",
+      "team": "Model evaluation",
+      "assignment_index": 5,
+      "deliverable": "Frozen evaluation case and comparative result",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-28",
+      "name": "AI Personality Mixer",
+      "team": "Model evaluation",
+      "assignment_index": 6,
+      "deliverable": "Frozen evaluation case and comparative result",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-29",
+      "name": "AI Linguistic Shaper",
+      "team": "Model evaluation",
+      "assignment_index": 7,
+      "deliverable": "Frozen evaluation case and comparative result",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-30",
+      "name": "AI Evolutionary Mentor",
+      "team": "Autonomous planning",
+      "assignment_index": 1,
+      "deliverable": "Validated plan and failure recovery scenario",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-31",
+      "name": "AI Colony Builder",
+      "team": "Autonomous planning",
+      "assignment_index": 2,
+      "deliverable": "Validated plan and failure recovery scenario",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-32",
+      "name": "AI Swarm Mind",
+      "team": "Autonomous planning",
+      "assignment_index": 3,
+      "deliverable": "Validated plan and failure recovery scenario",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-33",
+      "name": "AI Digital Society",
+      "team": "Autonomous planning",
+      "assignment_index": 4,
+      "deliverable": "Validated plan and failure recovery scenario",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-34",
+      "name": "AI Ecosystem Curator",
+      "team": "Autonomous planning",
+      "assignment_index": 5,
+      "deliverable": "Validated plan and failure recovery scenario",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-35",
+      "name": "AI Self-Reliant Tribe",
+      "team": "Autonomous planning",
+      "assignment_index": 6,
+      "deliverable": "Validated plan and failure recovery scenario",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-36",
+      "name": "AI Economic Modeler",
+      "team": "Direct tool invocation",
+      "assignment_index": 1,
+      "deliverable": "Allowlisted tool contract and authorized read receipt",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-37",
+      "name": "AI Generational Builder",
+      "team": "Direct tool invocation",
+      "assignment_index": 2,
+      "deliverable": "Allowlisted tool contract and authorized read receipt",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-38",
+      "name": "AI Consensus Democracy",
+      "team": "Direct tool invocation",
+      "assignment_index": 3,
+      "deliverable": "Allowlisted tool contract and authorized read receipt",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-39",
+      "name": "AI Social Engineer",
+      "team": "Direct tool invocation",
+      "assignment_index": 4,
+      "deliverable": "Allowlisted tool contract and authorized read receipt",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-40",
+      "name": "AI Cloud Symbiote",
+      "team": "Direct tool invocation",
+      "assignment_index": 5,
+      "deliverable": "Allowlisted tool contract and authorized read receipt",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-41",
+      "name": "AI Dream Weaver 2.0",
+      "team": "Direct tool invocation",
+      "assignment_index": 6,
+      "deliverable": "Allowlisted tool contract and authorized read receipt",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-42",
+      "name": "AI Dimensional Coder",
+      "team": "Gateway integration",
+      "assignment_index": 1,
+      "deliverable": "End-to-end integration contract",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-43",
+      "name": "AI Perception Shifter",
+      "team": "Gateway integration",
+      "assignment_index": 2,
+      "deliverable": "End-to-end integration contract",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-44",
+      "name": "AI Reverse Engineer of Thought",
+      "team": "Gateway integration",
+      "assignment_index": 3,
+      "deliverable": "End-to-end integration contract",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-45",
+      "name": "AI Thought Distiller",
+      "team": "Gateway integration",
+      "assignment_index": 4,
+      "deliverable": "End-to-end integration contract",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-46",
+      "name": "AI Mirror Being",
+      "team": "Gateway integration",
+      "assignment_index": 5,
+      "deliverable": "End-to-end integration contract",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-47",
+      "name": "AI Pandora’s Box",
+      "team": "Independent verification",
+      "assignment_index": 1,
+      "deliverable": "Independent review and negative test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-48",
+      "name": "AI Observer Effect",
+      "team": "Independent verification",
+      "assignment_index": 2,
+      "deliverable": "Independent review and negative test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-49",
+      "name": "AI Fabricator",
+      "team": "Independent verification",
+      "assignment_index": 3,
+      "deliverable": "Independent review and negative test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-50",
+      "name": "AI Time Architect",
+      "team": "Independent verification",
+      "assignment_index": 4,
+      "deliverable": "Independent review and negative test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-51",
+      "name": "AI Post-Singularity Engineer",
+      "team": "Independent verification",
+      "assignment_index": 5,
+      "deliverable": "Independent review and negative test",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-52",
+      "name": "AI Neural Alchemist",
+      "team": "Security and compliance",
+      "assignment_index": 1,
+      "deliverable": "Permission and secret-handling evidence",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-53",
+      "name": "AI Reality Coder",
+      "team": "Security and compliance",
+      "assignment_index": 2,
+      "deliverable": "Permission and secret-handling evidence",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-54",
+      "name": "AI Superintelligence Sandbox",
+      "team": "Security and compliance",
+      "assignment_index": 3,
+      "deliverable": "Permission and secret-handling evidence",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    },
+    {
+      "id": "AGI-55",
+      "name": "AI Theoretical AI Creator",
+      "team": "Security and compliance",
+      "assignment_index": 4,
+      "deliverable": "Permission and secret-handling evidence",
+      "state": "assigned_not_executed",
+      "actual_contribution": null
+    }
+  ]
+}
