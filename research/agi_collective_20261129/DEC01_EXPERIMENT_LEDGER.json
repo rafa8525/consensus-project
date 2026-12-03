@@ -63,7 +63,22 @@
       "id": "DEC01-EXPERIMENT-4",
       "owner": "foreground",
       "scope": "Execute exact original standalone source privately using stdlib; no workflow dispatch or paid inference",
-      "status": "reserved"
+      "status": "completed_partial",
+      "evidence": {
+        "source_blob": "e38d6cd1a7755c298bca0444558d2674a2718991",
+        "source_bytes": 4360,
+        "actual_local_tests_passed": 8,
+        "actual_local_tests_failed": 0,
+        "elapsed_seconds": 0.097,
+        "source_hash_verified": true,
+        "synthetic_only": true,
+        "full_gateway_execution": false,
+        "stale_data_retention_detected": true,
+        "retry_exhaustion_detected": true,
+        "paid_api_calls": 0,
+        "workflow_dispatches": 0
+      },
+      "limitations": "Actual container execution of original prototype.py only, not full gateway. Test output retained as conversation artifact. Stale-data and exhausted-retry tests characterize limitations, not fixes."
     },
     {
       "id": "DEC01-EXPERIMENT-5",
@@ -87,7 +102,7 @@
     "source": "GitHub branch workflow history and conversation authorization order",
     "completed_prior_runs": 3,
     "new_workflow_runs_observed": 0,
-    "remaining_provisional": 2,
+    "remaining_provisional": 1,
     "scope": "GitHub branch workflow runs only; other experiment attempts and concurrent work not independently established",
     "foreground_check": "Scheduled monitoring finished; 48 branch workflow runs, no new runs after baseline; post-baseline commits reviewed; one recorded experiment completed. Private local stdlib execution requires no paid service."
   },
@@ -96,9 +111,5 @@
     46740016292,
     46740551125
   ],
-  "active_reservation": {
-    "id": "DEC01-EXPERIMENT-4",
-    "owner": "foreground",
-    "scope": "Execute exact original standalone source privately using stdlib; no workflow dispatch or paid inference"
-  }
+  "active_reservation": null
 }
