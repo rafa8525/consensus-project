@@ -1,6 +1,6 @@
 {
   "acs01_orchestrator": {
-    "age_seconds": 46897.6,
+    "age_seconds": 46972.5,
     "agent": "ACS-01",
     "cadence": "daily",
     "health_status": "ok",
@@ -13,7 +13,7 @@
   "active_branch": "v1.1-dev",
   "agents": {
     "ACS-01": {
-      "age_seconds": 46897.6,
+      "age_seconds": 46972.5,
       "agent": "ACS-01",
       "cadence": "daily",
       "health_status": "ok",
@@ -24,7 +24,7 @@
       "verified": true
     },
     "ACS-02": {
-      "age_seconds": 47017.7,
+      "age_seconds": 47092.6,
       "agent": "ACS-02",
       "health_status": "healthy",
       "last_execution_utc": "2026-12-06T18:00:56.487394+00:00",
@@ -34,7 +34,7 @@
       "verified": true
     },
     "ACS-03": {
-      "age_seconds": 50.7,
+      "age_seconds": 67.3,
       "agent": "ACS-03",
       "diagnostics": {
         "components": [
@@ -62,14 +62,14 @@
         "diagnostics_status": "available"
       },
       "health_status": "execution_failure",
-      "last_execution_utc": "2026-12-07T07:03:43.477306+00:00",
+      "last_execution_utc": "2026-12-07T07:04:41.785812+00:00",
       "role": "Health Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
       "verified": true
     },
     "ACS-04": {
-      "age_seconds": 0.9,
+      "age_seconds": 1.0,
       "agent": "ACS-04",
       "diagnostics": {
         "findings": [
@@ -82,7 +82,7 @@
         "overall_status": "warning"
       },
       "health_status": "warning",
-      "last_execution_utc": "2026-12-07T07:04:33.322102+00:00",
+      "last_execution_utc": "2026-12-07T07:05:48.154918+00:00",
       "role": "Infrastructure Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -92,7 +92,7 @@
       "age_seconds": 0.1,
       "agent": "ACS-05",
       "health_status": "healthy",
-      "last_execution_utc": "2026-12-07T07:04:34.142737+00:00",
+      "last_execution_utc": "2026-12-07T07:05:49.063889+00:00",
       "role": "Continuity Cycle",
       "stale_after_seconds": 129600,
       "status": "current",
@@ -129,7 +129,7 @@
       "size": 39
     }
   ],
-  "generated_at_utc": "2026-12-07T07:04:34.194142+00:00",
+  "generated_at_utc": "2026-12-07T07:05:49.110329+00:00",
   "git": {
     "last_commit": {
       "ok": true,
