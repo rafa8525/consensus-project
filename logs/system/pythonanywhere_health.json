@@ -1,10 +1,10 @@
 {
   "acs01_orchestrator": {
-    "age_seconds": 46977.0,
+    "age_seconds": 34.4,
     "agent": "ACS-01",
     "cadence": "daily",
     "health_status": "ok",
-    "last_execution_utc": "2026-12-09T18:02:55.859614+00:00",
+    "last_execution_utc": "2026-12-10T18:02:59.227300+00:00",
     "runtime_component": "agents.supervisor.Supervisor",
     "stale_after_seconds": 129600,
     "status": "current",
@@ -13,28 +13,28 @@
   "active_branch": "v1.1-dev",
   "agents": {
     "ACS-01": {
-      "age_seconds": 46977.0,
+      "age_seconds": 34.4,
       "agent": "ACS-01",
       "cadence": "daily",
       "health_status": "ok",
-      "last_execution_utc": "2026-12-09T18:02:55.859614+00:00",
+      "last_execution_utc": "2026-12-10T18:02:59.227300+00:00",
       "runtime_component": "agents.supervisor.Supervisor",
       "stale_after_seconds": 129600,
       "status": "current",
       "verified": true
     },
     "ACS-02": {
-      "age_seconds": 47096.4,
+      "age_seconds": 156.4,
       "agent": "ACS-02",
       "health_status": "healthy",
-      "last_execution_utc": "2026-12-09T18:00:56.503964+00:00",
+      "last_execution_utc": "2026-12-10T18:00:57.215077+00:00",
       "role": "Knowledge Cycle",
       "stale_after_seconds": 129600,
       "status": "current",
       "verified": true
     },
     "ACS-03": {
-      "age_seconds": 57.9,
+      "age_seconds": 143.1,
       "agent": "ACS-03",
       "diagnostics": {
         "components": [
@@ -62,7 +62,7 @@
         "diagnostics_status": "available"
       },
       "health_status": "execution_failure",
-      "last_execution_utc": "2026-12-10T07:04:55.030583+00:00",
+      "last_execution_utc": "2026-12-10T18:01:10.527414+00:00",
       "role": "Health Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -82,7 +82,7 @@
         "overall_status": "warning"
       },
       "health_status": "warning",
-      "last_execution_utc": "2026-12-10T07:05:51.923134+00:00",
+      "last_execution_utc": "2026-12-10T18:03:32.579156+00:00",
       "role": "Infrastructure Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -92,7 +92,7 @@
       "age_seconds": 0.1,
       "agent": "ACS-05",
       "health_status": "healthy",
-      "last_execution_utc": "2026-12-10T07:05:52.840448+00:00",
+      "last_execution_utc": "2026-12-10T18:03:33.535415+00:00",
       "role": "Continuity Cycle",
       "stale_after_seconds": 129600,
       "status": "current",
@@ -110,7 +110,7 @@
     {
       "exists": true,
       "is_dir": true,
-      "mtime_utc": "2026-12-10T06:01:16.740495+00:00",
+      "mtime_utc": "2026-12-10T18:00:55.937678+00:00",
       "path": "memory",
       "size": 4096
     },
@@ -129,7 +129,7 @@
       "size": 39
     }
   ],
-  "generated_at_utc": "2026-12-10T07:05:52.896925+00:00",
+  "generated_at_utc": "2026-12-10T18:03:33.612970+00:00",
   "git": {
     "last_commit": {
       "ok": true,
