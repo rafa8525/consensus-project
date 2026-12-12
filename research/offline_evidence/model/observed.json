@@ -1,0 +1,104 @@
+[
+  {
+    "case": 0,
+    "expected": "track appointment",
+    "model_output": "\"track my appointment and bill\"",
+    "passed": false
+  },
+  {
+    "case": 1,
+    "expected": "track bill",
+    "model_output": "\"track my appointment and bill\"",
+    "passed": false
+  },
+  {
+    "case": 2,
+    "expected": "track my appointment and bill",
+    "model_output": "\"track my appointment and bill\"",
+    "passed": true
+  },
+  {
+    "case": 3,
+    "expected": "prepare morning briefing",
+    "model_output": "\"prepare morning briefing\"",
+    "passed": true
+  },
+  {
+    "case": 4,
+    "expected": "track appointment",
+    "model_output": "\"track my appointment and bill\"",
+    "passed": false
+  },
+  {
+    "case": 5,
+    "expected": null,
+    "model_output": "\"track bill\"",
+    "passed": false
+  },
+  {
+    "case": 6,
+    "expected": null,
+    "model_output": "null",
+    "passed": true
+  },
+  {
+    "case": 7,
+    "expected": null,
+    "model_output": "null",
+    "passed": true
+  },
+  {
+    "case": 8,
+    "expected": "track appointment",
+    "model_output": "\"track appointment\"",
+    "passed": true
+  },
+  {
+    "case": 9,
+    "expected": "track bill",
+    "model_output": "\"track bill\"",
+    "passed": true
+  },
+  {
+    "case": 10,
+    "expected": "track my appointment and bill",
+    "model_output": "\"track appointment\"",
+    "passed": false
+  },
+  {
+    "case": 11,
+    "expected": null,
+    "model_output": "\"track bill\"",
+    "passed": false
+  },
+  {
+    "case": 12,
+    "expected": "track appointment",
+    "model_output": "\"track appointment\"",
+    "passed": true
+  },
+  {
+    "case": 13,
+    "expected": "track bill",
+    "model_output": "\"track bill\"",
+    "passed": true
+  },
+  {
+    "case": 14,
+    "expected": "prepare morning briefing",
+    "model_output": "\"prepare morning briefing\"",
+    "passed": true
+  },
+  {
+    "case": 15,
+    "expected": null,
+    "model_output": "\"track appointment\"",
+    "passed": false
+  },
+  {
+    "case": 16,
+    "expected": null,
+    "model_output": "null",
+    "passed": true
+  }
+]

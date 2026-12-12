@@ -1,0 +1,29 @@
+name: Offline evidence verification
+on:
+  push:
+    branches: ['research/isolated-evidence-20261211']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read only the isolated suite at the triggering commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git -c fetch.recurseSubmodules=false fetch --no-tags --depth=1 https://github.com/rafa8525/consensus-project.git "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- research/offline_evidence
+      - name: Run isolated checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/offline_evidence
+          for suite in audit model roles; do
+            (cd "$suite" && python3 -B -m unittest -v)
+          done
+          python3 -B qa_check.py
+          python3 -B audit/lab.py
