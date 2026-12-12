@@ -9,9 +9,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
+      - name: Read only the isolated suite at the triggering commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git -c fetch.recurseSubmodules=false fetch --no-tags --depth=1 https://github.com/rafa8525/consensus-project.git "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- research/offline_evidence
       - name: Run isolated checks
         shell: bash
         run: |
