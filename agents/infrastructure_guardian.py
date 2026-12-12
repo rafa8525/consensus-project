@@ -501,8 +501,8 @@ class InfrastructureGuardian:
         for line in lines:
             path = line[3:].strip()
             if (
-                path in runtime_files
-                or any(path.startswith(prefix) for prefix in runtime_prefixes)
+                line.startswith(" M ")
+                and (path in runtime_files or path.startswith(runtime_prefixes))
             ):
                 runtime_changes.append(line)
             else:

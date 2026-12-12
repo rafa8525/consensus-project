@@ -1,0 +1,21 @@
+name: Offline acs verification
+on:
+  push:
+    branches: ['repair/acs-diagnostics-20261211']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run isolated checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          for suite in test_acs_safety test_fitness_tracking_verifier test_guardian_log_rotation test_acs_cycle_status_contract; do
+            python3 -B -m unittest discover -s tests -p "$suite.py" -v
+          done

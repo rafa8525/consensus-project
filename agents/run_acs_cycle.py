@@ -69,6 +69,11 @@ def parse_utc(value: str) -> datetime:
 
 
 def run_process(component: str, path: Path, extra: list[str] | None = None) -> dict:
+    cloud = component == "health_connect_cloud_cycle"
+    verifier = component == "fitness_tracking_verifier"
+    if cloud and not path.is_file():
+        return {"component": component, "status": "execution_failure",
+                "ok": False, "reason_code": "CLOUD_SCRIPT_UNAVAILABLE"}
     cmd = [PYTHON, str(path)]
     if extra:
         cmd.extend(extra)
@@ -86,7 +91,7 @@ def run_process(component: str, path: Path, extra: list[str] | None = None) -> d
             "component": component,
             "status": "execution_failure",
             "ok": False,
-            "error": f"{type(exc).__name__}: {exc}",
+            "error": type(exc).__name__ if cloud or verifier else f"{type(exc).__name__}: {exc}",
         }
 
     stdout = p.stdout[-4000:]
@@ -121,6 +126,20 @@ def run_process(component: str, path: Path, extra: list[str] | None = None) -> d
 
     else:
         status = "healthy" if p.returncode == 0 else "execution_failure"
+
+    if cloud or verifier:
+        reason = "OK" if status == "healthy" else "UNKNOWN"
+        if verifier and p.returncode == 1:
+            reason = {
+                "FAIL: genuine fitness measurements are stale": "STALE",
+                "FAIL: genuine fitness input missing": "MISSING",
+                "FAIL: fitness input is a symbolic link": "SYMLINK",
+                "FAIL: no valid timestamped fitness measurements": "INVALID",
+            }.get(stdout.strip(), "UNKNOWN")
+            if stdout.startswith("FAIL: fitness source unreadable:"):
+                reason = "UNREADABLE"
+        return {"component": component, "status": status, "ok": status == "healthy",
+                "returncode": p.returncode, "reason_code": reason}
 
     return {
         "component": component,

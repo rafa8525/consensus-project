@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,7 +43,7 @@ def parse_time(value):
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.astimezone(timezone.utc)
-    except ValueError:
+    except (ValueError, OverflowError):
         return None
 
 def check_files(now=None):
@@ -62,7 +63,7 @@ def check_files(now=None):
                     continue
                 try:
                     record = json.loads(line)
-                except json.JSONDecodeError:
+                except (ValueError, RecursionError):
                     continue
                 if not isinstance(record, dict):
                     continue
@@ -78,7 +79,7 @@ def check_files(now=None):
                 has_metric = any(
                     isinstance(record.get(key), (int, float))
                     and not isinstance(record.get(key), bool)
-                    and float("-inf") < float(record[key]) < float("inf")
+                    and -sys.float_info.max <= record[key] <= sys.float_info.max
                     for key in METRICS
                 )
                 if not has_metric:
