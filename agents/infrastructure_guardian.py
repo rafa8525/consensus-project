@@ -501,8 +501,8 @@ class InfrastructureGuardian:
         for line in lines:
             path = line[3:].strip()
             if (
-                path in runtime_files
-                or any(path.startswith(prefix) for prefix in runtime_prefixes)
+                line.startswith(" M ")
+                and (path in runtime_files or path.startswith(runtime_prefixes))
             ):
                 runtime_changes.append(line)
             else:
@@ -632,6 +632,9 @@ class InfrastructureGuardian:
             return
 
         dirty = self.git("status", "--porcelain=v1", "-uno", timeout=120)
+        if dirty.returncode != 0:
+            finding.repair_message = "Automatic push skipped because Git status failed."
+            return
         if dirty.stdout.strip():
             finding.repair_message = "Automatic push skipped because working tree is dirty."
             return
