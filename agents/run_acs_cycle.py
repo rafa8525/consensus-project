@@ -129,6 +129,11 @@ def run_process(component: str, path: Path, extra: list[str] | None = None) -> d
 
     if cloud or verifier:
         reason = "OK" if status == "healthy" else "UNKNOWN"
+        if verifier and p.returncode == 0 and p.stdout.strip() != "PASS: recent timestamped fitness measurements found":
+            status = "execution_failure"
+            reason = "UNCONFIRMED"
+        if cloud and p.returncode == 2:
+            reason = "CLOUD_EXIT_2"
         if verifier and p.returncode == 1:
             reason = {
                 "FAIL: genuine fitness measurements are stale": "STALE",

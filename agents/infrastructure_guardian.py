@@ -632,6 +632,9 @@ class InfrastructureGuardian:
             return
 
         dirty = self.git("status", "--porcelain=v1", "-uno", timeout=120)
+        if dirty.returncode != 0:
+            finding.repair_message = "Automatic push skipped because Git status failed."
+            return
         if dirty.stdout.strip():
             finding.repair_message = "Automatic push skipped because working tree is dirty."
             return

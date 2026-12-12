@@ -16,6 +16,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for suite in test_acs_safety test_fitness_tracking_verifier test_guardian_log_rotation test_acs_cycle_status_contract; do
-            python3 -B -m unittest discover -s tests -p "$suite.py" -v
+          for suite in test_acs_safety test_fitness_tracking_verifier test_guardian_log_rotation test_acs_cycle_status_contract test_acs_boundaries; do
+            test -s "tests/$suite.py"
+            python3 -B -m unittest discover -s tests -p "$suite.py" -v 2>&1 | tee "$RUNNER_TEMP/test.log"
+            grep -Eq '^Ran [1-9][0-9]* tests? in ' "$RUNNER_TEMP/test.log"
           done
+          work="$(mktemp -d)"
+          curl -fsSL --retry 2 "https://raw.githubusercontent.com/rafa8525/consensus-project/f2f20b997f76c8645f1af9f4046e3cc124d13ffe/agents/pythonanywhere_health_bridge.py" -o "$work/bridge.py"
+          test "$(git hash-object "$work/bridge.py")" = c7b9e364da789b1fd4de46342625754bad83e973
+          patch "$work/bridge.py" < research/acs_recovery/bridge.patch
+          PYTHONPATH="$work" python3 -B research/acs_recovery/test_bridge.py -v

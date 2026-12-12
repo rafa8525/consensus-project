@@ -1,0 +1,37 @@
+--- a/agents/pythonanywhere_health_bridge.py
++++ b/agents/pythonanywhere_health_bridge.py
+@@ -204,6 +204,9 @@
+                 timeout=1200,
+             )
+             attempts.append(result)
++            # ACS-04 severity 1 is an unresolved warning, not a transient error.
++            if agent == "ACS-04" and result.get("returncode") == 1:
++                break
+             if result.get("ok"):
+                 break
+             if attempt == 1:
+@@ -295,6 +298,7 @@
+                 "diagnostics_status": "available",
+                 "components": [
+                     {
++                        "reason_code": item.get("reason_code"),
+                         "component": str(item.get("component", "unknown"))[:64],
+                         "status": str(item.get("status", "unknown"))[:32],
+                         "returncode": item.get("returncode")
+@@ -577,7 +581,16 @@
+             name = item.get("component")
+             status = item.get("status")
+             code = item.get("returncode")
++            reason = item.get("reason_code")
++            allowed = {
++                "health_connect_cloud_cycle": ("CLOUD_EXIT_2", "CLOUD_SCRIPT_UNAVAILABLE"),
++                "fitness_tracking_verifier": ("INVALID", "MISSING", "SYMLINK", "STALE", "UNREADABLE", "UNCONFIRMED"),
++            }
++            fields = {}
++            if isinstance(name, str) and isinstance(reason, str) and reason in allowed.get(name, ()):
++                fields["reason_code"] = reason
+             components.append({
++                **fields,
+                 "component": name if name in known_components else "unknown",
+                 "status": status if status in valid_statuses else "unknown",
+                 "returncode": code if type(code) is int and -1 <= code <= 255 else None,
