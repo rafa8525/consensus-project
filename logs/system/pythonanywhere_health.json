@@ -1,6 +1,6 @@
 {
   "acs01_orchestrator": {
-    "age_seconds": 32.5,
+    "age_seconds": 46847.5,
     "agent": "ACS-01",
     "cadence": "daily",
     "health_status": "ok",
@@ -13,7 +13,7 @@
   "active_branch": "v1.1-dev",
   "agents": {
     "ACS-01": {
-      "age_seconds": 32.5,
+      "age_seconds": 46847.5,
       "agent": "ACS-01",
       "cadence": "daily",
       "health_status": "ok",
@@ -24,7 +24,7 @@
       "verified": true
     },
     "ACS-02": {
-      "age_seconds": 154.2,
+      "age_seconds": 46969.2,
       "agent": "ACS-02",
       "health_status": "healthy",
       "last_execution_utc": "2026-12-13T18:00:56.629708+00:00",
@@ -34,7 +34,7 @@
       "verified": true
     },
     "ACS-03": {
-      "age_seconds": 140.5,
+      "age_seconds": 46955.5,
       "agent": "ACS-03",
       "diagnostics": {
         "components": [
@@ -69,7 +69,7 @@
       "verified": true
     },
     "ACS-04": {
-      "age_seconds": 1.0,
+      "age_seconds": 1.5,
       "agent": "ACS-04",
       "diagnostics": {
         "findings": [
@@ -82,7 +82,7 @@
         "overall_status": "warning"
       },
       "health_status": "warning",
-      "last_execution_utc": "2026-12-13T18:03:29.849069+00:00",
+      "last_execution_utc": "2026-12-14T07:03:44.375527+00:00",
       "role": "Infrastructure Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -92,7 +92,7 @@
       "age_seconds": 0.1,
       "agent": "ACS-05",
       "health_status": "healthy",
-      "last_execution_utc": "2026-12-13T18:03:30.782899+00:00",
+      "last_execution_utc": "2026-12-14T07:03:45.787644+00:00",
       "role": "Continuity Cycle",
       "stale_after_seconds": 129600,
       "status": "current",
@@ -110,7 +110,7 @@
     {
       "exists": true,
       "is_dir": true,
-      "mtime_utc": "2026-12-13T18:00:55.456253+00:00",
+      "mtime_utc": "2026-12-14T06:01:19.119789+00:00",
       "path": "memory",
       "size": 4096
     },
@@ -129,7 +129,7 @@
       "size": 39
     }
   ],
-  "generated_at_utc": "2026-12-13T18:03:30.838628+00:00",
+  "generated_at_utc": "2026-12-14T07:03:45.848415+00:00",
   "git": {
     "last_commit": {
       "ok": true,
