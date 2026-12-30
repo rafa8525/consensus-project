@@ -1,6 +1,6 @@
 {
   "acs01_orchestrator": {
-    "age_seconds": 46918.4,
+    "age_seconds": 47011.6,
     "agent": "ACS-01",
     "cadence": "daily",
     "health_status": "ok",
@@ -13,7 +13,7 @@
   "active_branch": "v1.1-dev",
   "agents": {
     "ACS-01": {
-      "age_seconds": 46918.4,
+      "age_seconds": 47011.6,
       "agent": "ACS-01",
       "cadence": "daily",
       "health_status": "ok",
@@ -24,7 +24,7 @@
       "verified": true
     },
     "ACS-02": {
-      "age_seconds": 47056.9,
+      "age_seconds": 47150.2,
       "agent": "ACS-02",
       "health_status": "healthy",
       "last_execution_utc": "2026-12-29T18:00:53.140010+00:00",
@@ -34,7 +34,7 @@
       "verified": true
     },
     "ACS-03": {
-      "age_seconds": 63.5,
+      "age_seconds": 73.1,
       "agent": "ACS-03",
       "diagnostics": {
         "components": [
@@ -62,14 +62,14 @@
         "diagnostics_status": "available"
       },
       "health_status": "execution_failure",
-      "last_execution_utc": "2026-12-30T07:04:06.632046+00:00",
+      "last_execution_utc": "2026-12-30T07:05:30.177007+00:00",
       "role": "Health Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
       "verified": true
     },
     "ACS-04": {
-      "age_seconds": 1.7,
+      "age_seconds": 1.0,
       "agent": "ACS-04",
       "diagnostics": {
         "findings": [
@@ -82,17 +82,17 @@
         "overall_status": "warning"
       },
       "health_status": "warning",
-      "last_execution_utc": "2026-12-30T07:05:08.421696+00:00",
+      "last_execution_utc": "2026-12-30T07:06:42.301877+00:00",
       "role": "Infrastructure Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
       "verified": true
     },
     "ACS-05": {
-      "age_seconds": 0.1,
+      "age_seconds": 0.2,
       "agent": "ACS-05",
       "health_status": "healthy",
-      "last_execution_utc": "2026-12-30T07:05:09.953242+00:00",
+      "last_execution_utc": "2026-12-30T07:06:43.159424+00:00",
       "role": "Continuity Cycle",
       "stale_after_seconds": 129600,
       "status": "current",
@@ -129,7 +129,7 @@
       "size": 39
     }
   ],
-  "generated_at_utc": "2026-12-30T07:05:10.069362+00:00",
+  "generated_at_utc": "2026-12-30T07:06:43.313565+00:00",
   "git": {
     "last_commit": {
       "ok": true,
@@ -150,22 +150,13 @@
   },
   "pythonanywhere_schedule": {
     "acs01_task": {
-      "enabled": true,
-      "found": true,
-      "matching_task_ids": [
-        1524414
-      ]
+      "enabled": false,
+      "found": false
     },
-    "available": true,
+    "available": false,
     "health_task": {
-      "enabled": true,
-      "found": true,
-      "integrated_wiring_verified": true,
-      "matching_task_ids": [
-        1524414
-      ],
-      "mode": "acs01_integrated",
-      "standalone_found": false
+      "enabled": false,
+      "found": false
     }
   },
   "schema_version": 6,
