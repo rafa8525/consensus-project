@@ -1,10 +1,10 @@
 {
   "acs01_orchestrator": {
-    "age_seconds": 47055.8,
+    "age_seconds": 33.9,
     "agent": "ACS-01",
     "cadence": "daily",
     "health_status": "ok",
-    "last_execution_utc": "2026-12-31T18:02:52.160803+00:00",
+    "last_execution_utc": "2027-01-01T18:02:37.629849+00:00",
     "runtime_component": "agents.supervisor.Supervisor",
     "stale_after_seconds": 129600,
     "status": "current",
@@ -13,28 +13,28 @@
   "active_branch": "v1.1-dev",
   "agents": {
     "ACS-01": {
-      "age_seconds": 47055.8,
+      "age_seconds": 33.9,
       "agent": "ACS-01",
       "cadence": "daily",
       "health_status": "ok",
-      "last_execution_utc": "2026-12-31T18:02:52.160803+00:00",
+      "last_execution_utc": "2027-01-01T18:02:37.629849+00:00",
       "runtime_component": "agents.supervisor.Supervisor",
       "stale_after_seconds": 129600,
       "status": "current",
       "verified": true
     },
     "ACS-02": {
-      "age_seconds": 47175.3,
+      "age_seconds": 138.1,
       "agent": "ACS-02",
       "health_status": "healthy",
-      "last_execution_utc": "2026-12-31T18:00:52.718020+00:00",
+      "last_execution_utc": "2027-01-01T18:00:53.406084+00:00",
       "role": "Knowledge Cycle",
       "stale_after_seconds": 129600,
       "status": "current",
       "verified": true
     },
     "ACS-03": {
-      "age_seconds": 42.1,
+      "age_seconds": 125.7,
       "agent": "ACS-03",
       "diagnostics": {
         "components": [
@@ -62,21 +62,27 @@
         "diagnostics_status": "available"
       },
       "health_status": "execution_failure",
-      "last_execution_utc": "2027-01-01T07:06:25.899226+00:00",
+      "last_execution_utc": "2027-01-01T18:01:05.809154+00:00",
       "role": "Health Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
       "verified": true
     },
     "ACS-04": {
-      "age_seconds": 1.1,
+      "age_seconds": 0.9,
       "agent": "ACS-04",
       "diagnostics": {
-        "findings": [],
-        "overall_status": "execution_failure"
+        "findings": [
+          {
+            "code": "WORKTREE_DIRTY",
+            "repaired": false,
+            "severity": "warning"
+          }
+        ],
+        "overall_status": "warning"
       },
-      "health_status": "execution_failure",
-      "last_execution_utc": "2027-01-01T07:07:06.919565+00:00",
+      "health_status": "warning",
+      "last_execution_utc": "2027-01-01T18:03:10.663621+00:00",
       "role": "Infrastructure Cycle",
       "stale_after_seconds": 129600,
       "status": "degraded",
@@ -86,7 +92,7 @@
       "age_seconds": 0.1,
       "agent": "ACS-05",
       "health_status": "healthy",
-      "last_execution_utc": "2027-01-01T07:07:07.859273+00:00",
+      "last_execution_utc": "2027-01-01T18:03:11.476230+00:00",
       "role": "Continuity Cycle",
       "stale_after_seconds": 129600,
       "status": "current",
@@ -104,7 +110,7 @@
     {
       "exists": true,
       "is_dir": true,
-      "mtime_utc": "2027-01-01T06:01:15.200441+00:00",
+      "mtime_utc": "2027-01-01T18:00:52.227159+00:00",
       "path": "memory",
       "size": 4096
     },
@@ -123,7 +129,7 @@
       "size": 39
     }
   ],
-  "generated_at_utc": "2027-01-01T07:07:07.976824+00:00",
+  "generated_at_utc": "2027-01-01T18:03:11.539388+00:00",
   "git": {
     "last_commit": {
       "ok": true,
@@ -183,11 +189,11 @@
         "ACS-04": [
           {
             "ok": false,
-            "returncode": 3
+            "returncode": 1
           },
           {
             "ok": false,
-            "returncode": 3
+            "returncode": 1
           }
         ],
         "ACS-05": [
